@@ -90,8 +90,6 @@
         theme.name = "system";
         tabs.enabled = false;
       };
-      xdg.configFile."opencode/plugins/zellij.ts".source =
-        pkgs.zellij-agent-handler.integrations.opencode-plugin;
     })
     (lib.mkIf (options ? stylix) { stylix.targets.opencode.colors.enable = false; })
   ];

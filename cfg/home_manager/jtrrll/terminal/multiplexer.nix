@@ -12,9 +12,6 @@
     (lib.mkIf config.programs.zellij.enable {
       home.packages = [ pkgs.watch ];
       programs.zellij = {
-        plugins = [
-          pkgs.zellij-agent-handler
-        ];
         layouts =
           let
             inDevShell =

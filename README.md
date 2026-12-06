@@ -41,7 +41,7 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 ### `checks`
 
 <details>
-<summary>Show 63</summary>
+<summary>Show 60</summary>
 
 - `files:.github/CODEOWNERS`
 
@@ -161,12 +161,6 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 
 - `packages:terminal/metadata`
 
-- `packages:zellij-agent-handler/build`
-
-- `packages:zellij-agent-handler/metadata`
-
-- `packages:zellij-agent-handler/tests/is-valid-wasm`
-
 - `treefmt`
 
 </details>
@@ -269,7 +263,7 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 ### `packages`
 
 <details>
-<summary>Show 19</summary>
+<summary>Show 18</summary>
 
 - `activate` - Activates a home or NixOS configuration
 
@@ -306,7 +300,5 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 - `splash` - Prints a splash screen
 
 - `terminal` - Fast, native, feature-rich terminal emulator pushing modern features
-
-- `zellij-agent-handler` - Zellij plugin: agent status bar with click-to-navigate
 
 </details>
