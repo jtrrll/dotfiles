@@ -93,6 +93,7 @@ let
             }
             {
               __unkeyed = "neovim/nvim-lspconfig";
+              opts.inlay_hints.enabled = false;
               opts.servers = {
                 gdscript = { };
                 roc = {
