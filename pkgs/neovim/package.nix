@@ -93,11 +93,28 @@ let
             }
             {
               __unkeyed = "neovim/nvim-lspconfig";
-              opts.servers.gdscript = { };
+              opts.inlay_hints.enabled = false;
+              opts.servers = {
+                gdscript = { };
+                roc = {
+                  cmd = [
+                    "roc"
+                    "experimental-lsp"
+                  ];
+                  filetypes = [ "roc" ];
+                  root_markers = [
+                    "main.roc"
+                    ".git"
+                  ];
+                };
+              };
             }
             {
               __unkeyed = "nvim-treesitter/nvim-treesitter";
-              opts.ensure_installed = [ "gdscript" ];
+              opts.ensure_installed = [
+                "gdscript"
+                "roc"
+              ];
             }
           ];
         };
