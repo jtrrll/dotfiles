@@ -81,38 +81,40 @@ in
           theme = "jtrrll";
           ui.pane_frames.rounded_corners = true;
         };
-        themes.jtrrll.themes.jtrrll =
-          let
-            component = base: background: {
-              inherit base background;
-              emphasis_0 = base;
-              emphasis_1 = base;
-              emphasis_2 = base;
-              emphasis_3 = palette.grey;
+        themes.jtrrll = {
+          themes.jtrrll =
+            let
+              component = base: background: {
+                inherit base background;
+                emphasis_0 = base;
+                emphasis_1 = base;
+                emphasis_2 = base;
+                emphasis_3 = palette.grey;
+              };
+            in
+            with palette;
+            {
+              text_unselected = component muted surface // {
+                emphasis_0 = light;
+                emphasis_1 = light;
+                emphasis_3 = light;
+              };
+              text_selected = component light raised;
+              ribbon_unselected = component muted surface;
+              ribbon_hover = component light raised;
+              ribbon_selected = component dark light;
+              table_title = component light surface;
+              table_cell_unselected = component light surface;
+              table_cell_selected = component light raised;
+              list_unselected = component light surface;
+              list_selected = component light raised;
+              frame_selected = component light surface;
+              frame_unselected = component grey surface;
+              frame_highlight = component light surface;
+              exit_code_success = component light surface;
+              exit_code_error = component red surface;
             };
-          in
-          with palette;
-          {
-            text_unselected = component muted surface // {
-              emphasis_0 = light;
-              emphasis_1 = light;
-              emphasis_3 = light;
-            };
-            text_selected = component light raised;
-            ribbon_unselected = component muted surface;
-            ribbon_hover = component light raised;
-            ribbon_selected = component dark light;
-            table_title = component light surface;
-            table_cell_unselected = component light surface;
-            table_cell_selected = component light raised;
-            list_unselected = component light surface;
-            list_selected = component light raised;
-            frame_selected = component light surface;
-            frame_unselected = component grey surface;
-            frame_highlight = component light surface;
-            exit_code_success = component light surface;
-            exit_code_error = component red surface;
-          };
+        };
       };
     })
   ];
