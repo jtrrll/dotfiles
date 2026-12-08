@@ -13,10 +13,12 @@ let
     surface = "#1f1f1f";
     raised = "#3a3938";
     red = "#f44747";
-    orange = "#ce9178";
-    cyan = "#9cdcfe";
-    green = "#6a9955";
-    magenta = "#c586c0";
+    ansi = {
+      green = 2;
+      magenta = 5;
+      cyan = 6;
+      brightRed = 9;
+    };
   };
 in
 {
@@ -115,10 +117,10 @@ in
               };
               colouredText = base: background: {
                 inherit base background;
-                emphasis_0 = palette.orange;
-                emphasis_1 = palette.cyan;
-                emphasis_2 = palette.green;
-                emphasis_3 = palette.magenta;
+                emphasis_0 = palette.ansi.brightRed;
+                emphasis_1 = palette.ansi.cyan;
+                emphasis_2 = palette.ansi.green;
+                emphasis_3 = palette.ansi.magenta;
               };
             in
             with palette;
