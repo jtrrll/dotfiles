@@ -80,14 +80,6 @@ in
           stacked_pane_list = false;
           theme = "jtrrll";
           ui.pane_frames.rounded_corners = true;
-          attention.tray_badge_colors = with palette; {
-            needs_you = light;
-            failed = red;
-            done = light;
-            working = light;
-            quiet = grey;
-            new_output = grey;
-          };
         };
         themes.jtrrll.themes.jtrrll =
           let
