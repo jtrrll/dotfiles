@@ -120,11 +120,6 @@ in
             frame_highlight = component light surface;
             exit_code_success = component light surface;
             exit_code_error = component red surface;
-            multiplayer_user_colors = {
-              player_1 = light;
-              player_2 = light;
-              player_3 = grey;
-            };
           };
       };
     })
