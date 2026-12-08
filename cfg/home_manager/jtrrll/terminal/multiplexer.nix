@@ -25,6 +25,7 @@ in
       programs.zellij = {
         layouts =
           let
+            launcher = lib.getExe pkgs.bash;
             inDevShell =
               command:
               "if nix develop --no-pure-eval -c true 2>/dev/null; then exec nix develop --no-pure-eval -c ${command}; else echo 'failed to load devshell' >&2; exec ${command}; fi";
@@ -46,11 +47,16 @@ in
           lib.mapAttrs (_: withDefaultTabTemplate) {
             edit = ''
               tab split_direction="vertical" {
-                pane name="text editor" command="sh" {
-                  args "-c" "${inDevShell "$VISUAL"}"
+                pane size="60%" stacked=true {
+                  pane name="text editor" expanded=true command="${launcher}" {
+                    args "-c" "${inDevShell "$VISUAL"}"
+                  }
+                  pane name="coding agent" command="${launcher}" {
+                    args "-c" "${inDevShell "$AGENT_HARNESS"}"
+                  }
                 }
                 pane {
-                  pane name="coding agent" size="60%" command="sh" {
+                  pane name="assistant agent" size="60%" command="${launcher}" {
                     args "-c" "${inDevShell "$AGENT_HARNESS"}"
                   }
                   pane name="git" size="40%" command="lazygit"
@@ -59,16 +65,28 @@ in
             '';
             plan = ''
               tab name="plan" {
-                pane name="planning agent" command="sh" {
+                pane name="planning agent" command="${launcher}" {
                   args "-c" "exec $AGENT_HARNESS"
                 }
               }
             '';
-            test = ''
-              tab {
-                pane size="75%"
-                pane name="nix flake check" size="25%" command="nix" {
-                  args "flake" "check" "--impure"
+            review = ''
+              tab split_direction="vertical" {
+                pane size="60%" stacked=true {
+                  pane name="diff" expanded=true command="${launcher}" {
+                    args "-c" "exec git diff \"$(git merge-base origin/HEAD HEAD)\""
+                  }
+                  pane name="pull requests" command="gh" {
+                    args "dash"
+                  }
+                }
+                pane size="40%" {
+                  pane name="reviewer agent" size="60%" command="${launcher}" {
+                    args "-c" "${inDevShell "$AGENT_HARNESS"}"
+                  }
+                  pane name="repl" size="40%" command="${launcher}" {
+                    args "-c" "${inDevShell "$SHELL"}"
+                  }
                 }
               }
             '';
