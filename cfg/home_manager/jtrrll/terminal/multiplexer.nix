@@ -66,6 +66,7 @@
           pane_frame_style = "full";
           show_release_notes = false;
           show_startup_tips = false;
+          stacked_pane_list = false;
           theme = "ansi";
           ui.pane_frames.rounded_corners = true;
         };
