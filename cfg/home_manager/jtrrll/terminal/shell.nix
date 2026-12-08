@@ -74,6 +74,7 @@
         '';
         functions = {
           fish_greeting.body = "";
+          fish_title.body = "status current-command";
           fish_prompt.body = ''
             set --local last_status $status
 
