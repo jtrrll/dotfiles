@@ -46,7 +46,7 @@ in
           in
           lib.mapAttrs (_: withDefaultTabTemplate) {
             edit = ''
-              tab split_direction="vertical" {
+              tab name="edit" split_direction="vertical" {
                 pane size="60%" stacked=true {
                   pane name="text editor" expanded=true command="${launcher}" {
                     args "-c" "${inDevShell "$VISUAL"}"
@@ -71,7 +71,7 @@ in
               }
             '';
             review = ''
-              tab split_direction="vertical" {
+              tab name="review" split_direction="vertical" {
                 pane size="60%" stacked=true {
                   pane name="diff" expanded=true command="${launcher}" {
                     args "-c" "exec git diff \"$(git merge-base origin/HEAD HEAD)\""
