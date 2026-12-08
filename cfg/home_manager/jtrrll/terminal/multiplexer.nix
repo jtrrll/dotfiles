@@ -13,6 +13,10 @@ let
     surface = "#1f1f1f";
     raised = "#3a3938";
     red = "#f44747";
+    orange = "#ce9178";
+    cyan = "#9cdcfe";
+    green = "#6a9955";
+    magenta = "#c586c0";
   };
 in
 {
@@ -109,23 +113,28 @@ in
                 emphasis_2 = base;
                 emphasis_3 = palette.grey;
               };
+              colouredText = base: background: {
+                inherit base background;
+                emphasis_0 = palette.orange;
+                emphasis_1 = palette.cyan;
+                emphasis_2 = palette.green;
+                emphasis_3 = palette.magenta;
+              };
             in
             with palette;
             {
-              text_unselected = component muted surface // {
-                emphasis_0 = light;
-                emphasis_1 = light;
+              text_unselected = colouredText muted surface // {
                 emphasis_3 = light;
               };
-              text_selected = component light raised;
+              text_selected = colouredText light raised;
               ribbon_unselected = component muted surface;
               ribbon_hover = component light raised;
               ribbon_selected = component dark light;
-              table_title = component light surface;
-              table_cell_unselected = component light surface;
-              table_cell_selected = component light raised;
-              list_unselected = component light surface;
-              list_selected = component light raised;
+              table_title = colouredText light surface;
+              table_cell_unselected = colouredText light surface;
+              table_cell_selected = colouredText light raised;
+              list_unselected = colouredText light surface;
+              list_selected = colouredText light raised;
               frame_selected = component light surface;
               frame_unselected = component grey surface;
               frame_highlight = component light surface;
