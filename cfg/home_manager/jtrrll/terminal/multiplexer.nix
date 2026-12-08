@@ -4,6 +4,17 @@
   pkgs,
   ...
 }:
+let
+  palette = {
+    dark = "#030202";
+    light = "#f7f5f0";
+    grey = "#6e6c69";
+    muted = "#a8a6a2";
+    surface = "#1f1f1f";
+    raised = "#3a3938";
+    red = "#f44747";
+  };
+in
 {
   config = lib.mkMerge [
     {
@@ -67,9 +78,54 @@
           show_release_notes = false;
           show_startup_tips = false;
           stacked_pane_list = false;
-          theme = "ansi";
+          theme = "jtrrll";
           ui.pane_frames.rounded_corners = true;
+          attention.tray_badge_colors = with palette; {
+            needs_you = light;
+            failed = red;
+            done = light;
+            working = light;
+            quiet = grey;
+            new_output = grey;
+          };
         };
+        themes.jtrrll.themes.jtrrll =
+          let
+            component = base: background: {
+              inherit base background;
+              emphasis_0 = base;
+              emphasis_1 = base;
+              emphasis_2 = base;
+              emphasis_3 = palette.grey;
+            };
+          in
+          with palette;
+          {
+            text_unselected = component muted surface // {
+              emphasis_0 = light;
+              emphasis_1 = light;
+              emphasis_3 = light;
+            };
+            text_selected = component light raised;
+            ribbon_unselected = component muted surface;
+            ribbon_hover = component light raised;
+            ribbon_selected = component dark light;
+            table_title = component light surface;
+            table_cell_unselected = component light surface;
+            table_cell_selected = component light raised;
+            list_unselected = component light surface;
+            list_selected = component light raised;
+            frame_selected = component light surface;
+            frame_unselected = component grey surface;
+            frame_highlight = component light surface;
+            exit_code_success = component light surface;
+            exit_code_error = component red surface;
+            multiplayer_user_colors = {
+              player_1 = light;
+              player_2 = light;
+              player_3 = grey;
+            };
+          };
       };
     })
   ];
