@@ -5,15 +5,16 @@
   ...
 }:
 let
+  ghostty = config.programs.ghostty;
   palette = {
     dark = "#030202";
     light = "#f7f5f0";
     grey = "#6e6c69";
     muted = "#a8a6a2";
-    surface = "#1f1f1f";
+    surface = ghostty.themes.${lib.head ghostty.settings.theme}.background;
     raised = "#3a3938";
-    red = "#f44747";
     ansi = {
+      red = 1;
       green = 2;
       magenta = 5;
       cyan = 6;
@@ -141,7 +142,7 @@ in
               frame_unselected = component grey surface;
               frame_highlight = component light surface;
               exit_code_success = component light surface;
-              exit_code_error = component red surface;
+              exit_code_error = component ansi.red surface;
             };
         };
       };
