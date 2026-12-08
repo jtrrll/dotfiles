@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  options,
+  ...
+}:
 let
   mkExtension = slug: {
     installation_mode = "force_installed";
@@ -15,5 +20,6 @@ in
         "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = mkExtension "vimium-ff";
       };
     })
+    (lib.mkIf (options ? stylix) { stylix.targets.librewolf.enable = false; })
   ];
 }

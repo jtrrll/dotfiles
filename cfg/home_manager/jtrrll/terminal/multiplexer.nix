@@ -4,6 +4,17 @@
   pkgs,
   ...
 }:
+let
+  palette = {
+    dark = "#030202";
+    light = "#f7f5f0";
+    grey = "#6e6c69";
+    muted = "#a8a6a2";
+    surface = "#1f1f1f";
+    raised = "#3a3938";
+    red = "#f44747";
+  };
+in
 {
   config = lib.mkMerge [
     {
@@ -14,6 +25,7 @@
       programs.zellij = {
         layouts =
           let
+            launcher = lib.getExe pkgs.bash;
             inDevShell =
               command:
               "if nix develop --no-pure-eval -c true 2>/dev/null; then exec nix develop --no-pure-eval -c ${command}; else echo 'failed to load devshell' >&2; exec ${command}; fi";
@@ -34,12 +46,17 @@
           in
           lib.mapAttrs (_: withDefaultTabTemplate) {
             edit = ''
-              tab split_direction="vertical" {
-                pane name="text editor" command="sh" {
-                  args "-c" "${inDevShell "$VISUAL"}"
+              tab name="edit" split_direction="vertical" {
+                pane size="60%" stacked=true {
+                  pane name="text editor" expanded=true command="${launcher}" {
+                    args "-c" "${inDevShell "$VISUAL"}"
+                  }
+                  pane name="coding agent" command="${launcher}" {
+                    args "-c" "${inDevShell "$AGENT_HARNESS"}"
+                  }
                 }
                 pane {
-                  pane name="coding agent" size="60%" command="sh" {
+                  pane name="assistant agent" size="60%" command="${launcher}" {
                     args "-c" "${inDevShell "$AGENT_HARNESS"}"
                   }
                   pane name="git" size="40%" command="lazygit"
@@ -48,16 +65,28 @@
             '';
             plan = ''
               tab name="plan" {
-                pane name="planning agent" command="sh" {
+                pane name="planning agent" command="${launcher}" {
                   args "-c" "exec $AGENT_HARNESS"
                 }
               }
             '';
-            test = ''
-              tab {
-                pane size="75%"
-                pane name="nix flake check" size="25%" command="nix" {
-                  args "flake" "check" "--impure"
+            review = ''
+              tab name="review" split_direction="vertical" {
+                pane size="60%" stacked=true {
+                  pane name="diff" expanded=true command="${launcher}" {
+                    args "-c" "exec git diff \"$(git merge-base origin/HEAD HEAD)\""
+                  }
+                  pane name="pull requests" command="gh" {
+                    args "dash"
+                  }
+                }
+                pane size="40%" {
+                  pane name="reviewer agent" size="60%" command="${launcher}" {
+                    args "-c" "${inDevShell "$AGENT_HARNESS"}"
+                  }
+                  pane name="repl" size="40%" command="${launcher}" {
+                    args "-c" "${inDevShell "$SHELL"}"
+                  }
                 }
               }
             '';
@@ -66,8 +95,43 @@
           pane_frame_style = "full";
           show_release_notes = false;
           show_startup_tips = false;
-          theme = "ansi";
+          stacked_pane_list = false;
+          theme = "jtrrll";
           ui.pane_frames.rounded_corners = true;
+        };
+        themes.jtrrll = {
+          themes.jtrrll =
+            let
+              component = base: background: {
+                inherit base background;
+                emphasis_0 = base;
+                emphasis_1 = base;
+                emphasis_2 = base;
+                emphasis_3 = palette.grey;
+              };
+            in
+            with palette;
+            {
+              text_unselected = component muted surface // {
+                emphasis_0 = light;
+                emphasis_1 = light;
+                emphasis_3 = light;
+              };
+              text_selected = component light raised;
+              ribbon_unselected = component muted surface;
+              ribbon_hover = component light raised;
+              ribbon_selected = component dark light;
+              table_title = component light surface;
+              table_cell_unselected = component light surface;
+              table_cell_selected = component light raised;
+              list_unselected = component light surface;
+              list_selected = component light raised;
+              frame_selected = component light surface;
+              frame_unselected = component grey surface;
+              frame_highlight = component light surface;
+              exit_code_success = component light surface;
+              exit_code_error = component red surface;
+            };
         };
       };
     })
