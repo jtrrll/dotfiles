@@ -2,7 +2,7 @@
 {
   config.perSystem =
     let
-      inherit (config.flake) homeModules nixosModules;
+      inherit (config.flake) modules;
       inherit (config) processedFlake;
     in
     {
@@ -68,35 +68,49 @@
           eval = evalModules { inherit modules; };
         in
         filterOpts excludePrefixes (lib.optionAttrSetToDocList eval.options);
-      renderModuleOptions =
-        opts: if opts == [ ] then "" else lib.concatStringsSep "\n" (map renderOption opts);
-      homeModuleOptions =
-        moduleName:
-        optionsForModules {
-          inherit (hmLib) evalModules;
-          modules = [ homeModules.${moduleName} ] ++ stubModules;
-          excludePrefixes = [
-            "_module"
-            "programs.__stub"
-            "home."
-          ];
-        };
-      nixosModuleOptions =
-        moduleName:
-        optionsForModules {
-          modules = [
-            nixosModules.${moduleName}
-            {
-              config._module = {
-                args.pkgs = pkgs.extend config.flake.overlays.default;
-                check = false;
-              };
-            }
-          ];
-          excludePrefixes = [
-            "_module"
-          ];
-        };
+      moduleOptionsFor =
+        class: moduleName:
+        if class == "homeManager" then
+          optionsForModules {
+            inherit (hmLib) evalModules;
+            modules = [ modules.homeManager.${moduleName} ] ++ stubModules;
+            excludePrefixes = [
+              "_module"
+              "programs.__stub"
+              "home."
+            ];
+          }
+        else if class == "nixos" then
+          optionsForModules {
+            modules = [
+              modules.nixos.${moduleName}
+              {
+                config._module = {
+                  args.pkgs = pkgs.extend config.flake.overlays.default;
+                  check = false;
+                };
+              }
+            ];
+            excludePrefixes = [
+              "_module"
+            ];
+          }
+        else
+          [ ];
+      renderClassModules =
+        class:
+        let
+          classModules = processedFlake.modules.${class};
+          names = lib.sort lib.lessThan (lib.attrNames classModules);
+          formatModule =
+            moduleName:
+            let
+              opts = moduleOptionsFor class moduleName;
+              optsMd = lib.concatStringsSep "\n" (map (opt: "  ${renderOption opt}") opts);
+            in
+            if opts == [ ] then "  - `${moduleName}`" else "  - `${moduleName}`\n${optsMd}";
+        in
+        lib.concatStringsSep "\n" (map formatModule names);
       outputsMarkdown =
         let
           isPerSystem =
@@ -142,13 +156,7 @@
           formatAttr =
             outputName: attrName:
             let
-              optionsMd =
-                if outputName == "homeModules" then
-                  renderModuleOptions (homeModuleOptions attrName)
-                else if outputName == "nixosModules" then
-                  renderModuleOptions (nixosModuleOptions attrName)
-                else
-                  "";
+              optionsMd = if outputName == "modules" then renderClassModules attrName else "";
               description =
                 if outputName == "homeManagerUsers" then
                   processedFlake.homeConfigurations.${attrName}.config.meta.description or null

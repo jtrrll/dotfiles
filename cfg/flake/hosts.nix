@@ -49,7 +49,7 @@
             ];
           };
         };
-      sharedModules = builtins.attrValues config.flake.nixosModules ++ [
+      sharedModules = builtins.attrValues (config.flake.modules.nixos or { }) ++ [
         nix-lib.modules.nixos.default
         (inputs.disko + "/module.nix")
         inputs.home-manager.nixosModules.home-manager

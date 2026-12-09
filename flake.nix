@@ -63,7 +63,6 @@
     inputs:
     inputs.flake-parts.lib.mkFlake { inherit inputs; } (
       {
-        config,
         lib,
         ...
       }:
@@ -107,8 +106,6 @@
           _module.args.cfg = cfg;
           flake = {
             inherit modules;
-            homeModules = config.flake.modules.homeManager or { };
-            nixosModules = config.flake.modules.nixos or { };
           };
           perSystem = {
             devenv.modules = [
@@ -133,9 +130,8 @@
               formatter.enable = true;
               homeConfigurations.enable = true;
               homeManagerUsers.enable = true;
-              homeModules.enable = true;
+              modules.enable = true;
               nixosConfigurations.enable = true;
-              nixosModules.enable = config.flake.nixosModules != { };
               overlays.enable = true;
               packages.enable = true;
               # keep-sorted end

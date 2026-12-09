@@ -7,7 +7,7 @@
 }:
 let
   sharedModules = [
-    config.flake.homeModules.default
+    config.flake.modules.homeManager.default
     (import inputs.nix-lib { inherit lib; }).modules.homeManager.default
     inputs.stylix.homeModules.stylix
     inputs.vicinae.homeManagerModules.default
