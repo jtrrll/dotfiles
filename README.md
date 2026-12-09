@@ -185,50 +185,54 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 
 </details>
 
-### `homeModules`
+### `homeManagerUsers`
 
 <details>
-<summary>Show 7</summary>
+<summary>Show 1</summary>
 
-- `bonsai`
-  - `programs.bonsai.enable` - Whether to enable a bonsai tree screensaver. (default: `false`)
+- `jtrrll` - Jackson Terrill's home configuration
 
-- `code-storage`
-  - `services.codeStorage.directory` - Directory in which bare git repositories are stored. (default: `"${config.home.homeDirectory}/code"`)
-  - `services.codeStorage.enable` - Whether to enable self-maintaining directories for source code and worktrees. (default: `false`)
-  - `services.codeStorage.frequency` - The interval at which code storage maintenance runs. (default: `"daily"`)
+</details>
 
-- `default`
-  - `programs.bonsai.enable` - Whether to enable a bonsai tree screensaver. (default: `false`)
-  - `programs.edit.enable` - Whether to enable edit. (default: `false`)
-  - `programs.edit.package` - The edit package to use (default: `<derivation edit>`)
-  - `programs.matrix.enable` - Whether to enable a matrix rain screensaver. (default: `false`)
-  - `programs.sessions.codeDirectory` - Directory containing the bare git repositories that sessions check (default: `"${config.home.homeDirectory}/code"`)
-  - `programs.sessions.directory` - Directory under which sessions and their worktrees live. (default: `"${config.home.homeDirectory}/sessions"`)
-  - `programs.sessions.enable` - Whether to enable development sessions bundling git worktrees and a zellij session. (default: `false`)
-  - `programs.sessions.package` - The `session` CLI package to install. (default: `pkgs.session`)
-  - `services.codeStorage.directory` - Directory in which bare git repositories are stored. (default: `"${config.home.homeDirectory}/code"`)
-  - `services.codeStorage.enable` - Whether to enable self-maintaining directories for source code and worktrees. (default: `false`)
-  - `services.codeStorage.frequency` - The interval at which code storage maintenance runs. (default: `"daily"`)
-  - `services.serviceStatus.enable` - Whether to enable HTTP server that reports managed background service status. (default: `false`)
-  - `services.serviceStatus.port` - Port to listen on. (default: `5679`)
+### `modules`
 
-- `edit`
-  - `programs.edit.enable` - Whether to enable edit. (default: `false`)
-  - `programs.edit.package` - The edit package to use (default: `<derivation edit>`)
+<details>
+<summary>Show 1</summary>
 
-- `matrix`
-  - `programs.matrix.enable` - Whether to enable a matrix rain screensaver. (default: `false`)
-
-- `service-status`
-  - `services.serviceStatus.enable` - Whether to enable HTTP server that reports managed background service status. (default: `false`)
-  - `services.serviceStatus.port` - Port to listen on. (default: `5679`)
-
-- `sessions`
-  - `programs.sessions.codeDirectory` - Directory containing the bare git repositories that sessions check (default: `"${config.home.homeDirectory}/code"`)
-  - `programs.sessions.directory` - Directory under which sessions and their worktrees live. (default: `"${config.home.homeDirectory}/sessions"`)
-  - `programs.sessions.enable` - Whether to enable development sessions bundling git worktrees and a zellij session. (default: `false`)
-  - `programs.sessions.package` - The `session` CLI package to install. (default: `pkgs.session`)
+- `homeManager`
+  - `bonsai`
+    - `programs.bonsai.enable` - Whether to enable a bonsai tree screensaver. (default: `false`)
+  - `code-storage`
+    - `services.codeStorage.directory` - Directory in which bare git repositories are stored. (default: `"${config.home.homeDirectory}/code"`)
+    - `services.codeStorage.enable` - Whether to enable self-maintaining directories for source code and worktrees. (default: `false`)
+    - `services.codeStorage.frequency` - The interval at which code storage maintenance runs. (default: `"daily"`)
+  - `default`
+    - `programs.bonsai.enable` - Whether to enable a bonsai tree screensaver. (default: `false`)
+    - `programs.edit.enable` - Whether to enable edit. (default: `false`)
+    - `programs.edit.package` - The edit package to use (default: `<derivation edit>`)
+    - `programs.matrix.enable` - Whether to enable a matrix rain screensaver. (default: `false`)
+    - `programs.sessions.codeDirectory` - Directory containing the bare git repositories that sessions check (default: `"${config.home.homeDirectory}/code"`)
+    - `programs.sessions.directory` - Directory under which sessions and their worktrees live. (default: `"${config.home.homeDirectory}/sessions"`)
+    - `programs.sessions.enable` - Whether to enable development sessions bundling git worktrees and a zellij session. (default: `false`)
+    - `programs.sessions.package` - The `session` CLI package to install. (default: `pkgs.session`)
+    - `services.codeStorage.directory` - Directory in which bare git repositories are stored. (default: `"${config.home.homeDirectory}/code"`)
+    - `services.codeStorage.enable` - Whether to enable self-maintaining directories for source code and worktrees. (default: `false`)
+    - `services.codeStorage.frequency` - The interval at which code storage maintenance runs. (default: `"daily"`)
+    - `services.serviceStatus.enable` - Whether to enable HTTP server that reports managed background service status. (default: `false`)
+    - `services.serviceStatus.port` - Port to listen on. (default: `5679`)
+  - `edit`
+    - `programs.edit.enable` - Whether to enable edit. (default: `false`)
+    - `programs.edit.package` - The edit package to use (default: `<derivation edit>`)
+  - `matrix`
+    - `programs.matrix.enable` - Whether to enable a matrix rain screensaver. (default: `false`)
+  - `service-status`
+    - `services.serviceStatus.enable` - Whether to enable HTTP server that reports managed background service status. (default: `false`)
+    - `services.serviceStatus.port` - Port to listen on. (default: `5679`)
+  - `sessions`
+    - `programs.sessions.codeDirectory` - Directory containing the bare git repositories that sessions check (default: `"${config.home.homeDirectory}/code"`)
+    - `programs.sessions.directory` - Directory under which sessions and their worktrees live. (default: `"${config.home.homeDirectory}/sessions"`)
+    - `programs.sessions.enable` - Whether to enable development sessions bundling git worktrees and a zellij session. (default: `false`)
+    - `programs.sessions.package` - The `session` CLI package to install. (default: `pkgs.session`)
 
 </details>
 
@@ -238,16 +242,6 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 <summary>Show 1</summary>
 
 - `athena` - jtrrll's personal laptop
-
-</details>
-
-### `nixosModules`
-
-<details>
-<summary>Show 1</summary>
-
-- `users`
-  - `dotfiles.users.enable` - Whether to enable user configurations. (default: `false`)
 
 </details>
 

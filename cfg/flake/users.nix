@@ -6,8 +6,8 @@
   ...
 }:
 let
-  flakeConfig = config;
-  sharedModules = (lib.attrValues config.flake.homeModules) ++ [
+  sharedModules = [
+    config.flake.modules.homeManager.default
     (import inputs.nix-lib { inherit lib; }).modules.homeManager.default
     inputs.stylix.homeModules.stylix
     inputs.vicinae.homeManagerModules.default
@@ -15,7 +15,7 @@ let
 in
 {
   config.flake = {
-    users = lib.mapAttrs (_: module: {
+    homeManagerUsers = lib.mapAttrs (_: module: {
       _class = "homeManager";
       imports = sharedModules ++ [ module ];
     }) (cfg.homeManager or { });
@@ -44,31 +44,7 @@ in
             inputs.home-manager.inputs.nixpkgs.legacyPackages.${SYSTEM}.extend
               config.flake.overlays.default;
         }
-      ) config.flake.users;
-
-    modules.nixos.users =
-      { config, lib, ... }:
-      let
-        cfg = config.dotfiles.users;
-        users = flakeConfig.flake.users;
-      in
-      {
-        options.dotfiles.users = {
-          enable = lib.mkEnableOption "user configurations";
-        };
-
-        config = lib.mkIf cfg.enable {
-          home-manager.users = users;
-          # Stylix's NixOS integration does this, but its NixOS module isn't imported.
-          home-manager.sharedModules = lib.mkIf config.home-manager.useGlobalPkgs [
-            { stylix.overlays.enable = false; }
-          ];
-          users.users = lib.mapAttrs (_: _: {
-            enable = lib.mkDefault false;
-            isNormalUser = true;
-          }) users;
-        };
-      };
+      ) config.flake.homeManagerUsers;
   };
 
   config.perSystem =
