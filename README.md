@@ -185,6 +185,15 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 
 </details>
 
+### `homeManagerUsers`
+
+<details>
+<summary>Show 1</summary>
+
+- `jtrrll` - Jackson Terrill's home configuration
+
+</details>
+
 ### `homeModules`
 
 <details>
@@ -238,16 +247,6 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 <summary>Show 1</summary>
 
 - `athena` - jtrrll's personal laptop
-
-</details>
-
-### `nixosModules`
-
-<details>
-<summary>Show 1</summary>
-
-- `users`
-  - `dotfiles.users.enable` - Whether to enable user configurations. (default: `false`)
 
 </details>
 

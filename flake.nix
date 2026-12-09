@@ -132,9 +132,10 @@
               devShells.enable = true;
               formatter.enable = true;
               homeConfigurations.enable = true;
+              homeManagerUsers.enable = true;
               homeModules.enable = true;
               nixosConfigurations.enable = true;
-              nixosModules.enable = true;
+              nixosModules.enable = config.flake.nixosModules != { };
               overlays.enable = true;
               packages.enable = true;
               # keep-sorted end

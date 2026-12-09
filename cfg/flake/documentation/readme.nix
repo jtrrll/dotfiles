@@ -150,7 +150,9 @@
                 else
                   "";
               description =
-                if lib.elem outputName describedOutputs then
+                if outputName == "homeManagerUsers" then
+                  processedFlake.homeConfigurations.${attrName}.config.meta.description or null
+                else if lib.elem outputName describedOutputs then
                   let
                     val =
                       if isPerSystem outputName then

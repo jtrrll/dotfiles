@@ -9,13 +9,25 @@
   config.flake.nixosConfigurations =
     let
       nix-lib = import inputs.nix-lib { inherit lib; };
-      homeManagerConfig = {
-        home-manager = {
-          backupFileExtension = "bak";
-          useGlobalPkgs = true;
-          useUserPackages = true;
+      users = config.flake.homeManagerUsers;
+      homeManagerConfig =
+        { config, ... }:
+        {
+          home-manager = {
+            backupFileExtension = "bak";
+            # Stylix's NixOS integration does this, but its NixOS module isn't imported.
+            sharedModules = lib.mkIf config.home-manager.useGlobalPkgs [
+              { stylix.overlays.enable = false; }
+            ];
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            inherit users;
+          };
+          users.users = lib.mapAttrs (_: _: {
+            enable = lib.mkDefault false;
+            isNormalUser = true;
+          }) users;
         };
-      };
       nixConfig =
         { lib, ... }:
         {
@@ -44,7 +56,6 @@
         (inputs.sops-nix + "/modules/sops")
         homeManagerConfig
         nixConfig
-        { dotfiles.users.enable = true; }
         {
           nixpkgs.overlays = [
             config.flake.overlays.default
