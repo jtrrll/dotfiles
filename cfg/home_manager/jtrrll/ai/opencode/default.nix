@@ -2,7 +2,6 @@
   config,
   lib,
   options,
-  pkgs,
   ...
 }:
 {
@@ -15,12 +14,6 @@
           ".opencode"
         ];
         opencode = {
-          package = pkgs.opencode.overrideAttrs (prevAttrs: {
-            postFixup = (prevAttrs.postFixup or "") + ''
-              wrapProgram $out/bin/${prevAttrs.meta.mainProgram} \
-                --set-default OPENCODE_DISABLE_FREE_MODELS 1
-            '';
-          });
           enableMcpIntegration = true;
           agents =
             let
@@ -52,40 +45,7 @@
               ];
             in
             "# Rules\n\n" + lib.concatStringsSep "\n" ruleFiles;
-          extraPackages = [
-            # keep-sorted start
-            pkgs.curlMinimal
-            pkgs.gh
-            pkgs.jq
-            pkgs.keep-awake
-            pkgs.mermaid-cli
-            pkgs.ripgrep
-            pkgs.uutils-coreutils-noprefix
-            pkgs.uutils-findutils
-            pkgs.which
-            # keep-sorted end
-          ];
-          settings = {
-            autoupdate = false;
-            permission = {
-              external_directory = {
-                "/nix/store/**" = "allow";
-                "/tmp/**" = "allow";
-              };
-              edit = {
-                "/nix/store/**" = "deny";
-              };
-            };
-            share = "disabled";
-          };
-          cli = {
-            cursor = {
-              style = "line";
-              blinking = true;
-            };
-            theme.name = "system";
-            tabs.enabled = false;
-          };
+          cli.theme.name = "system";
         };
       };
     })

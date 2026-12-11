@@ -41,7 +41,7 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 ### `checks`
 
 <details>
-<summary>Show 60</summary>
+<summary>Show 57</summary>
 
 - `files:.github/CODEOWNERS`
 
@@ -126,12 +126,6 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 - `packages:multiplexer/build`
 
 - `packages:multiplexer/metadata`
-
-- `packages:neovim/build`
-
-- `packages:neovim/metadata`
-
-- `packages:neovim/tests/version`
 
 - `packages:service-status/build`
 
@@ -248,16 +242,18 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 ### `overlays`
 
 <details>
-<summary>Show 1</summary>
+<summary>Show 2</summary>
 
 - `default`
+
+- `distros`
 
 </details>
 
 ### `packages`
 
 <details>
-<summary>Show 18</summary>
+<summary>Show 17</summary>
 
 - `activate` - Activates a home or NixOS configuration
 
@@ -267,7 +263,7 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 
 - `edit` - Launches a text editor
 
-- `editor` - Personalized Neovim distribution built with Nixvim
+- `editor` - Neovim distribution built with nix-wrapper-modules
 
 - `git-clone-with-worktrees` - Clones a bare git repo and creates worktrees for each given suffix
 
@@ -282,8 +278,6 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 - `matrix` - A cyberpunk terminal screensaver
 
 - `multiplexer` - Terminal workspace with batteries included
-
-- `neovim` - Personalized Neovim distribution built with Nixvim
 
 - `service-status` - Serves managed background service status over HTTP
 

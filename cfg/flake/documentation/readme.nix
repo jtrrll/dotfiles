@@ -28,7 +28,9 @@
         { options.programs.__stub = lib.mkSinkUndeclaredOptions { }; }
         {
           config._module = {
-            args.pkgs = pkgs.extend config.flake.overlays.default;
+            args.pkgs = pkgs.extend (
+              lib.composeExtensions config.flake.overlays.default config.flake.overlays.distros
+            );
             check = false;
           };
         }
@@ -86,7 +88,9 @@
               modules.nixos.${moduleName}
               {
                 config._module = {
-                  args.pkgs = pkgs.extend config.flake.overlays.default;
+                  args.pkgs = pkgs.extend (
+                    lib.composeExtensions config.flake.overlays.default config.flake.overlays.distros
+                  );
                   check = false;
                 };
               }

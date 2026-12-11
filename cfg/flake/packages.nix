@@ -4,6 +4,9 @@
   lib,
   ...
 }:
+let
+  wlib = inputs.nix-wrapper-modules.lib;
+in
 {
   config.packagesByName = {
     enable = true;
@@ -11,9 +14,6 @@
     overlays = [
       (import inputs.nix-lib { inherit lib; }).overlays.pkgs
       inputs.vicinae.overlays.default
-      (_: prev: {
-        lib = prev.lib.extend inputs.nixvim.lib.overlay;
-      })
     ];
     transform = name: pkg: {
       name = lib.replaceStrings [ "_" ] [ "-" ] name;
@@ -31,31 +31,57 @@
     };
   };
 
+  config.flake.overlays.distros = final: prev: {
+    ghostty = wlib.evalPackage [
+      ../../distros/ghostty
+      {
+        pkgs = prev;
+        package = lib.mkDefault (
+          if prev.stdenv.hostPlatform.isDarwin then prev.ghostty-bin else prev.ghostty
+        );
+      }
+    ];
+    neovim = wlib.evalPackage [
+      ../../distros/neovim
+      {
+        pkgs = prev;
+      }
+    ];
+    opencode = wlib.evalPackage [
+      ../../distros/opencode
+      {
+        pkgs = prev;
+        package = lib.mkDefault prev.opencode;
+        keepAwakePackage = lib.mkDefault (
+          final.keep-awake or (prev.callPackage ../../pkgs/keep_awake/package.nix { })
+        );
+      }
+    ];
+    zellij = wlib.evalPackage [
+      ../../distros/zellij
+      {
+        pkgs = prev;
+        package = lib.mkDefault prev.zellij;
+      }
+    ];
+  };
+
   config.perSystem =
     { lib, pkgs, ... }:
     {
       config = {
         packages =
           let
-            pkgs' = pkgs.extend config.flake.overlays.default;
+            pkgs' = pkgs.extend (
+              lib.composeExtensions config.flake.overlays.default config.flake.overlays.distros
+            );
           in
           {
             # keep-sorted start block=yes
             agent-harness = pkgs'.opencode;
             editor = pkgs'.neovim;
-            multiplexer = pkgs'.zellij.overrideAttrs (prevAttrs: {
-              meta = prevAttrs.meta // {
-                sourceProvenance = [ lib.sourceTypes.fromSource ];
-              };
-            });
-            terminal = pkgs'.ghostty.overrideAttrs (prevAttrs: {
-              passthru = prevAttrs.passthru // {
-                tests = { };
-              };
-              meta = prevAttrs.meta // {
-                sourceProvenance = [ lib.sourceTypes.fromSource ];
-              };
-            });
+            multiplexer = pkgs'.zellij;
+            terminal = pkgs'.ghostty;
             # keep-sorted end
           };
 
