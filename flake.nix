@@ -13,6 +13,10 @@
       flake = false;
       url = "github:jtrrll/nix-lib/main";
     };
+    nix-wrapper-modules = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:nix-community/nix-wrapper-modules/main";
+    };
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     treefmt-nix = {
       flake = false;
@@ -28,7 +32,6 @@
     ### Home Manager dependencies ###
     # keep-sorted start block=yes
     home-manager.url = "github:nix-community/home-manager/master";
-    nixvim.url = "github:nix-community/nixvim/main";
     stylix = {
       inputs.nixpkgs.follows = "home-manager/nixpkgs";
       url = "github:nix-community/stylix/master";
