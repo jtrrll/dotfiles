@@ -41,15 +41,15 @@ in
       edit = ''
         tab name="edit" split_direction="vertical" {
           pane size="60%" stacked=true {
-            pane name="text editor" expanded=true command="${launcher}" {
+            pane name="editor" expanded=true command="${launcher}" {
               args "-c" "${inDevShell "$VISUAL"}"
             }
-            pane name="coding agent" command="${launcher}" {
+            pane name="agent:coding" command="${launcher}" {
               args "-c" "${inDevShell "$AGENT_HARNESS"}"
             }
           }
           pane {
-            pane name="assistant agent" size="60%" command="${launcher}" {
+            pane name="agent:assistant" size="60%" command="${launcher}" {
               args "-c" "${inDevShell "$AGENT_HARNESS"}"
             }
             pane name="git" size="40%" command="lazygit"
@@ -58,7 +58,7 @@ in
       '';
       plan = ''
         tab name="plan" {
-          pane name="planning agent" command="${launcher}" {
+          pane name="agent:planning" command="${launcher}" {
             args "-c" "exec $AGENT_HARNESS"
           }
         }
@@ -74,7 +74,7 @@ in
             }
           }
           pane size="40%" {
-            pane name="reviewer agent" size="60%" command="${launcher}" {
+            pane name="agent:reviewer" size="60%" command="${launcher}" {
               args "-c" "${inDevShell "$AGENT_HARNESS"}"
             }
             pane name="repl" size="40%" command="${launcher}" {
