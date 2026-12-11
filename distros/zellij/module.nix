@@ -110,6 +110,13 @@ in
             fi
 
             for _zellij_sub in layouts themes; do
+              for _zellij_item in "$_zellij_merged/$_zellij_sub"/*; do
+                [ -L "$_zellij_item" ] || continue
+                _zellij_name="$(basename "$_zellij_item")"
+                if [ ! -e "$_zellij_base_dir/$_zellij_sub/$_zellij_name" ] && [ ! -e "$_zellij_user_dir/$_zellij_sub/$_zellij_name" ]; then
+                  rm -f "$_zellij_item"
+                fi
+              done
               if [ -d "$_zellij_base_dir/$_zellij_sub" ]; then
                 for _zellij_item in "$_zellij_base_dir/$_zellij_sub"/*; do
                   [ -e "$_zellij_item" ] && ln -sfn "$_zellij_item" "$_zellij_merged/$_zellij_sub/$(basename "$_zellij_item")"
@@ -125,6 +132,8 @@ in
             for _zellij_sub in keybinds plugins; do
               if [ -d "$_zellij_user_dir/$_zellij_sub" ]; then
                 ln -sfn "$_zellij_user_dir/$_zellij_sub" "$_zellij_merged/$_zellij_sub"
+              else
+                rm -f "$_zellij_merged/$_zellij_sub"
               fi
             done
 
