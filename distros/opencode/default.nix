@@ -30,7 +30,6 @@
     };
 
     envDefault = {
-      OPENCODE_DISABLE_FREE_MODELS = lib.mkDefault "1";
       OPENCODE_CONFIG = lib.mkForce null;
       OPENCODE_TUI_CONFIG = lib.mkForce null;
     };
