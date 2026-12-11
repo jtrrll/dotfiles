@@ -5,9 +5,23 @@
 }:
 let
   launcher = lib.getExe pkgs.bash;
-  inDevShell =
-    command:
-    "if nix develop --no-pure-eval -c true 2>/dev/null; then exec nix develop --no-pure-eval -c ${command}; else echo 'failed to load devshell' >&2; exec ${command}; fi";
+  inDevShell = pkgs.writeShellScript "zellij-in-devshell" ''
+    ref="''${DEVSHELL_FLAKE_REF:-.}"
+    marker="''${XDG_RUNTIME_DIR:-''${TMPDIR:-/tmp}}/zellij-devshell-$$"
+    rm -f "$marker"
+    trap 'rm -f "$marker"' EXIT
+    nix develop --no-pure-eval "$ref" -c ${launcher} -c '
+      : > "$1"
+      shift
+      exec "$@"
+    ' _ "$marker" "$@"
+    status=$?
+    if [ -e "$marker" ]; then
+      exit "$status"
+    fi
+    printf 'failed to load devshell %s\n' "$ref" >&2
+    exec "$@"
+  '';
   withDefaultTabTemplate = tabs: ''
     layout {
       default_tab_template {
@@ -41,18 +55,20 @@ in
       edit = ''
         tab name="edit" split_direction="vertical" {
           pane size="60%" stacked=true {
-            pane name="editor" expanded=true command="${launcher}" {
-              args "-c" "${inDevShell "$VISUAL"}"
+            pane name="editor" expanded=true command="${inDevShell}" {
+              args "${launcher}" "-c" "exec $VISUAL"
             }
-            pane name="agent:coding" command="${launcher}" {
-              args "-c" "${inDevShell "$AGENT_HARNESS"}"
+            pane name="agent:coding" command="${inDevShell}" {
+              args "${launcher}" "-c" "exec $AGENT_HARNESS"
             }
           }
           pane {
-            pane name="agent:assistant" size="60%" command="${launcher}" {
-              args "-c" "${inDevShell "$AGENT_HARNESS"}"
+            pane name="agent:assistant" size="60%" command="${inDevShell}" {
+              args "${launcher}" "-c" "exec $AGENT_HARNESS"
             }
-            pane name="git" size="40%" command="lazygit"
+            pane name="git" size="40%" command="${inDevShell}" {
+              args "lazygit"
+            }
           }
         }
       '';
@@ -74,11 +90,11 @@ in
             }
           }
           pane size="40%" {
-            pane name="agent:reviewer" size="60%" command="${launcher}" {
-              args "-c" "${inDevShell "$AGENT_HARNESS"}"
+            pane name="agent:reviewer" size="60%" command="${inDevShell}" {
+              args "${launcher}" "-c" "exec $AGENT_HARNESS"
             }
-            pane name="repl" size="40%" command="${launcher}" {
-              args "-c" "${inDevShell "$SHELL"}"
+            pane name="repl" size="40%" command="${inDevShell}" {
+              args "${launcher}" "-c" "exec $SHELL"
             }
           }
         }
