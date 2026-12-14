@@ -100,9 +100,9 @@ in
 
             if [ -r "$_zellij_user_dir/config.kdl" ]; then
               {
-                cat "$_zellij_base_dir/config.kdl"
-                printf '\n'
                 cat "$_zellij_user_dir/config.kdl"
+                printf '\n'
+                cat "$_zellij_base_dir/config.kdl"
               } > "$_zellij_merged/config.kdl.$$"
               mv -f "$_zellij_merged/config.kdl.$$" "$_zellij_merged/config.kdl"
             else

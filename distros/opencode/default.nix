@@ -81,16 +81,33 @@
         _opencode_base_cfg=${lib.escapeShellArg config.constructFiles.opencodeConfig.path}
         _opencode_base_cli=${lib.escapeShellArg config.constructFiles.opencodeCliConfig.path}
 
+        _opencode_merge_jsonc() {
+          _opencode_acc="$1"
+          shift
+          for _opencode_file in "$@"; do
+            [ -r "$_opencode_file" ] || continue
+            _opencode_next="$(${lib.getExe pkgs.jq} -c --argjson base "$_opencode_acc" -R -s '
+              def parse_jsonc:
+                gsub("(?<s>\"(?:\\\\.|[^\"\\\\])*\")|//[^\\n]*|/\\*[\\s\\S]*?\\*/"; .s // "")
+                | gsub("(?<s>\"(?:\\\\.|[^\"\\\\])*\")|,(?<c>\\s*[\\]}])"; .s // .c)
+                | fromjson;
+              $base * parse_jsonc
+            ' "$_opencode_file" 2>/dev/null)" || return 1
+            _opencode_acc="$_opencode_next"
+          done
+          printf '%s\n' "$_opencode_acc"
+        }
+
         if [ -z "''${OPENCODE_CONFIG:-}" ]; then
-          if [ -r "$_opencode_cfg_dir/opencode.json" ]; then
+          if [ -r "$_opencode_cfg_dir/opencode.json" ] || [ -r "$_opencode_cfg_dir/opencode.jsonc" ]; then
             _opencode_tmp="''${XDG_RUNTIME_DIR:-''${TMPDIR:-/tmp}}/opencode-distro-config-''${USER:-$(id -u)}"
             mkdir -p "$_opencode_tmp"
             _opencode_merged="$_opencode_tmp/opencode.json"
-            if ${lib.getExe pkgs.jq} -s '.[0] * .[1]' "$_opencode_base_cfg" "$_opencode_cfg_dir/opencode.json" > "$_opencode_merged.$$" 2>/dev/null; then
+            if _opencode_cfg_merged="$(_opencode_merge_jsonc "$(cat "$_opencode_base_cfg")" "$_opencode_cfg_dir/opencode.json" "$_opencode_cfg_dir/opencode.jsonc")"; then
+              printf '%s\n' "$_opencode_cfg_merged" > "$_opencode_merged.$$"
               mv -f "$_opencode_merged.$$" "$_opencode_merged"
               export OPENCODE_CONFIG="$_opencode_merged"
             else
-              rm -f "$_opencode_merged.$$"
               export OPENCODE_CONFIG="$_opencode_base_cfg"
             fi
           else
@@ -99,8 +116,8 @@
         fi
 
         if [ -z "''${OPENCODE_CLI_CONFIG_CONTENT:-}" ]; then
-          if [ -r "$_opencode_cfg_dir/cli.json" ]; then
-            if _opencode_cli_merged="$(${lib.getExe pkgs.jq} -c -s '.[0] * .[1]' "$_opencode_base_cli" "$_opencode_cfg_dir/cli.json" 2>/dev/null)"; then
+          if [ -r "$_opencode_cfg_dir/cli.json" ] || [ -r "$_opencode_cfg_dir/cli.jsonc" ]; then
+            if _opencode_cli_merged="$(_opencode_merge_jsonc "$(cat "$_opencode_base_cli")" "$_opencode_cfg_dir/cli.json" "$_opencode_cfg_dir/cli.jsonc")"; then
               export OPENCODE_CLI_CONFIG_CONTENT="$_opencode_cli_merged"
             else
               export OPENCODE_CLI_CONFIG_CONTENT="$(cat "$_opencode_base_cli")"

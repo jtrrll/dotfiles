@@ -25,17 +25,29 @@
       window-padding-y = lib.mkDefault 8;
     };
 
-    constructFiles.ghosttyConfig.content = lib.mkAfter (
-      lib.concatStringsSep "\n" (
-        [
-          "config-file = ?~/.config/ghostty/config"
-          "config-file = ?~/.config/ghostty/config.ghostty"
-        ]
-        ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-          "config-file = ?~/Library/Application Support/com.mitchellh.ghostty/config"
-          "config-file = ?~/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
-        ]
-      )
-    );
+    runShell = [
+      ''
+        _ghostty_is_action=0
+        for _ghostty_arg in "$@"; do
+          case "$_ghostty_arg" in
+            +*|--help)
+              _ghostty_is_action=1
+              break
+              ;;
+          esac
+        done
+
+        if [ "$_ghostty_is_action" -eq 0 ]; then
+          _ghostty_xdg="''${XDG_CONFIG_HOME:-$HOME/.config}/ghostty"
+          set -- \
+            "--config-file=?$_ghostty_xdg/config" \
+            "--config-file=?$_ghostty_xdg/config.ghostty" \
+            ${lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
+              "--config-file=?$HOME/Library/Application Support/com.mitchellh.ghostty/config" \
+              "--config-file=?$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty" \
+            ''}"$@"
+        fi
+      ''
+    ];
   };
 }
