@@ -35,6 +35,7 @@
                     "files"
                     "flake-parts"
                     "nix-lib"
+                    "nix-wrapper-modules"
                     "nixpkgs"
                     "treefmt-nix"
                   ];
@@ -43,7 +44,6 @@
                   ];
                   home-manager.patterns = [
                     "home-manager"
-                    "nixvim"
                     "stylix"
                     "vicinae"
                   ];
