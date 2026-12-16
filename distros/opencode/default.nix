@@ -72,6 +72,7 @@
         style = lib.mkDefault "line";
         blinking = lib.mkDefault true;
       };
+      plugins = lib.mkDefault [ "-opencode.sidebar.footer" ];
       tabs.enabled = lib.mkDefault false;
     };
 
@@ -81,6 +82,8 @@
         _opencode_base_cfg=${lib.escapeShellArg config.constructFiles.opencodeConfig.path}
         _opencode_base_cli=${lib.escapeShellArg config.constructFiles.opencodeCliConfig.path}
 
+        # Objects merge recursively; `plugin`/`plugins` arrays concatenate
+        # (base first) because OpenCode applies their entries in order.
         _opencode_merge_jsonc() {
           _opencode_acc="$1"
           shift
@@ -91,7 +94,12 @@
                 gsub("(?<s>\"(?:\\\\.|[^\"\\\\])*\")|//[^\\n]*|/\\*[\\s\\S]*?\\*/"; .s // "")
                 | gsub("(?<s>\"(?:\\\\.|[^\"\\\\])*\")|,(?<c>\\s*[\\]}])"; .s // .c)
                 | fromjson;
-              $base * parse_jsonc
+              parse_jsonc as $next
+              | reduce ("plugin", "plugins") as $key ($base * $next;
+                  if ($base[$key] | type) == "array" and ($next[$key] | type) == "array"
+                  then .[$key] = $base[$key] + $next[$key]
+                  else .
+                  end)
             ' "$_opencode_file" 2>/dev/null)" || return 1
             _opencode_acc="$_opencode_next"
           done
