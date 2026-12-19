@@ -17,7 +17,6 @@ in
       programs.librewolf.policies.ExtensionSettings = {
         "webextension@metamask.io" = mkExtension "ether-metamask";
         "sponsorBlocker@ajay.app" = mkExtension "sponsorblock";
-        "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = mkExtension "vimium-ff";
       };
     })
     (lib.mkIf (options ? stylix) { stylix.targets.librewolf.enable = false; })

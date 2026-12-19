@@ -57,6 +57,11 @@
       enable = true;
       pulse.enable = true;
     };
+
+    tailscale = {
+      enable = true;
+      useRoutingFeatures = "client";
+    };
   };
 
   system.stateVersion = "25.05";
