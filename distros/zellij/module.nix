@@ -15,15 +15,22 @@ let
         content = config.settings;
       });
 
-  configContent = lib.concatStringsSep "\n" (
+  configDirRel = "share/${config.binName}-distro-config";
+  configDirPlaceholder = "${placeholder config.outputName}/${configDirRel}";
+
+  baseConfigContent = lib.concatStringsSep "\n" (
     lib.filter (s: s != "") [
       renderedSettings
       config.extraConfig
     ]
   );
 
-  configDirRel = "share/${config.binName}-distro-config";
-  configDirPlaceholder = "${placeholder config.outputName}/${configDirRel}";
+  standaloneConfigContent = lib.concatStringsSep "\n" (
+    lib.filter (s: s != "") [
+      baseConfigContent
+      ''layout_dir "${configDirPlaceholder}/layouts"''
+    ]
+  );
 in
 {
   imports = [ wlib.modules.default ];
@@ -58,9 +65,13 @@ in
     package = lib.mkDefault pkgs.zellij;
 
     constructFiles = {
+      zellijBaseConfig = {
+        relPath = "${configDirRel}/base-config.kdl";
+        content = baseConfigContent;
+      };
       zellijConfig = {
         relPath = "${configDirRel}/config.kdl";
-        content = configContent;
+        content = standaloneConfigContent;
       };
     }
     // lib.mapAttrs' (
@@ -77,6 +88,61 @@ in
         inherit content;
       }
     ) config.themes;
+
+    passthru.tests.layout-dir = pkgs.runCommand "${config.binName}-layout-dir-test" { } ''
+      unset ZELLIJ_CONFIG_DIR ZELLIJ_CONFIG_FILE
+      export USER=testuser
+      zellij=${lib.escapeShellArg "${config.wrapper}/bin/${config.binName}"}
+      base_dir=${lib.escapeShellArg "${config.wrapper}/${configDirRel}"}
+
+      run_case() {
+        case_dir="$PWD/$1"
+        mkdir -p "$case_dir/home" "$case_dir/config" "$case_dir/cache" "$case_dir/data" "$case_dir/runtime"
+        export HOME="$case_dir/home"
+        export XDG_CONFIG_HOME="$case_dir/config"
+        export XDG_CACHE_HOME="$case_dir/cache"
+        export XDG_DATA_HOME="$case_dir/data"
+        export XDG_RUNTIME_DIR="$case_dir/runtime"
+      }
+
+      # 1. No user config dir: standalone config.kdl sets layout_dir to store layouts.
+      run_case standalone
+      check_output="$("$zellij" setup --check)"
+      grep -Fq "[CONFIG FILE]: Well defined." <<< "$check_output"
+      grep -Fq "[LAYOUT DIR]: \"$base_dir/layouts\"" <<< "$check_output"
+      grep -Fq "layout_dir \"$base_dir/layouts\"" "$base_dir/config.kdl"
+
+      # 2. User config dir with config.kdl (no layout_dir): merged config sets layout_dir to merged layouts.
+      run_case merged-with-config
+      mkdir -p "$XDG_CONFIG_HOME/zellij"
+      printf 'show_startup_tips false\n' > "$XDG_CONFIG_HOME/zellij/config.kdl"
+      check_output="$("$zellij" setup --check)"
+      merged="$XDG_RUNTIME_DIR/zellij-distro-config-$USER"
+      grep -Fq "[CONFIG FILE]: Well defined." <<< "$check_output"
+      grep -Fq "[LAYOUT DIR]: \"$merged/layouts\"" <<< "$check_output"
+      grep -Fq "layout_dir \"$merged/layouts\"" "$merged/config.kdl"
+
+      # 3. User config dir without config.kdl: merged config still writes layout_dir to merged layouts.
+      run_case merged-without-config
+      mkdir -p "$XDG_CONFIG_HOME/zellij/layouts"
+      printf 'layout { pane; }\n' > "$XDG_CONFIG_HOME/zellij/layouts/custom.kdl"
+      check_output="$("$zellij" setup --check)"
+      merged="$XDG_RUNTIME_DIR/zellij-distro-config-$USER"
+      grep -Fq "[CONFIG FILE]: Well defined." <<< "$check_output"
+      grep -Fq "[LAYOUT DIR]: \"$merged/layouts\"" <<< "$check_output"
+      grep -Fq "layout_dir \"$merged/layouts\"" "$merged/config.kdl"
+      [ -e "$merged/layouts/custom.kdl" ]
+
+      # 4. User config.kdl explicitly sets layout_dir: user setting takes precedence.
+      run_case user-override
+      mkdir -p "$XDG_CONFIG_HOME/zellij"
+      printf 'layout_dir "/custom/layouts"\n' > "$XDG_CONFIG_HOME/zellij/config.kdl"
+      check_output="$("$zellij" setup --check)"
+      grep -Fq "[CONFIG FILE]: Well defined." <<< "$check_output"
+      grep -Fq '[LAYOUT DIR]: "/custom/layouts"' <<< "$check_output"
+
+      touch "$out"
+    '';
 
     runShell = [
       ''
@@ -95,19 +161,21 @@ in
           _zellij_user_dir="''${XDG_CONFIG_HOME:-$HOME/.config}/zellij"
 
           if [ -d "$_zellij_user_dir" ]; then
-            _zellij_merged="''${XDG_RUNTIME_DIR:-''${TMPDIR:-/tmp}}/zellij-distro-config-''${USER:-$(id -u)}"
+            _zellij_runtime_dir="''${XDG_RUNTIME_DIR:-''${TMPDIR:-/tmp}}"
+            _zellij_merged="''${_zellij_runtime_dir%/}/zellij-distro-config-''${USER:-$(id -u)}"
             mkdir -p "$_zellij_merged/layouts" "$_zellij_merged/themes"
 
-            if [ -r "$_zellij_user_dir/config.kdl" ]; then
-              {
+            _zellij_merged_kdl="''${_zellij_merged//\\/\\\\}"
+            _zellij_merged_kdl="''${_zellij_merged_kdl//\"/\\\"}"
+            {
+              if [ -r "$_zellij_user_dir/config.kdl" ]; then
                 cat "$_zellij_user_dir/config.kdl"
                 printf '\n'
-                cat "$_zellij_base_dir/config.kdl"
-              } > "$_zellij_merged/config.kdl.$$"
-              mv -f "$_zellij_merged/config.kdl.$$" "$_zellij_merged/config.kdl"
-            else
-              ln -sfn "$_zellij_base_dir/config.kdl" "$_zellij_merged/config.kdl"
-            fi
+              fi
+              cat "$_zellij_base_dir/base-config.kdl"
+              printf '\nlayout_dir "%s/layouts"\n' "$_zellij_merged_kdl"
+            } > "$_zellij_merged/config.kdl.$$"
+            mv -f "$_zellij_merged/config.kdl.$$" "$_zellij_merged/config.kdl"
 
             for _zellij_sub in layouts themes; do
               for _zellij_item in "$_zellij_merged/$_zellij_sub"/*; do
