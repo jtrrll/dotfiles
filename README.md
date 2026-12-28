@@ -41,7 +41,7 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 ### `checks`
 
 <details>
-<summary>Show 57</summary>
+<summary>Show 58</summary>
 
 - `files:.github/CODEOWNERS`
 
@@ -126,6 +126,8 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 - `packages:multiplexer/build`
 
 - `packages:multiplexer/metadata`
+
+- `packages:multiplexer/tests/layout-dir`
 
 - `packages:service-status/build`
 
