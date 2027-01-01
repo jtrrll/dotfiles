@@ -8,14 +8,6 @@
 {
   imports = [ wlib.wrapperModules.claude-code ];
 
-  options = {
-    keepAwakePackage = lib.mkOption {
-      type = lib.types.package;
-      default = pkgs.keep-awake or (pkgs.callPackage ../../pkgs/keep_awake/package.nix { });
-      description = "Package providing `keep-awake` in Claude Code's runtime PATH.";
-    };
-  };
-
   config = {
     package = lib.mkDefault pkgs.claude-code;
 
@@ -36,7 +28,6 @@
 
     runtimePkgs = [
       # keep-sorted start
-      config.keepAwakePackage
       pkgs.curlMinimal
       pkgs.gh
       pkgs.jq

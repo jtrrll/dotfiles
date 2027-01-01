@@ -37,18 +37,12 @@ in
         ../../distros/antigravity_cli
         {
           pkgs = prev;
-          keepAwakePackage = lib.mkDefault (
-            final.keep-awake or (prev.callPackage ../../pkgs/keep_awake/package.nix { })
-          );
         }
       ];
       claude-code = wlib.evalPackage [
         ../../distros/claude_code
         {
           pkgs = prev;
-          keepAwakePackage = lib.mkDefault (
-            final.keep-awake or (prev.callPackage ../../pkgs/keep_awake/package.nix { })
-          );
         }
       ];
       ghostty = wlib.evalPackage [
@@ -77,9 +71,6 @@ in
         ../../distros/opencode
         {
           pkgs = prev;
-          keepAwakePackage = lib.mkDefault (
-            final.keep-awake or (prev.callPackage ../../pkgs/keep_awake/package.nix { })
-          );
         }
       ];
       zellij = wlib.evalPackage [
