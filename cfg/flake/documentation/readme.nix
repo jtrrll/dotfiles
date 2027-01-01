@@ -13,6 +13,19 @@
     }:
     let
       hmLib = import "${inputs.home-manager}/modules/lib/stdlib-extended.nix" lib;
+      wlib = inputs.nix-wrapper-modules.lib;
+      baseWrapperOptionNames = map (opt: opt.name) (
+        lib.optionAttrSetToDocList
+          (wlib.evalModules {
+            modules = [
+              wlib.modules.default
+              {
+                inherit pkgs;
+                _module.check = false;
+              }
+            ];
+          }).options
+      );
       stubModules = [
         {
           options.home = {
@@ -28,9 +41,7 @@
         { options.programs.__stub = lib.mkSinkUndeclaredOptions { }; }
         {
           config._module = {
-            args.pkgs = pkgs.extend (
-              lib.composeExtensions config.flake.overlays.default config.flake.overlays.distros
-            );
+            args.pkgs = pkgs.extend config.flake.overlays.default;
             check = false;
           };
         }
@@ -88,9 +99,7 @@
               modules.nixos.${moduleName}
               {
                 config._module = {
-                  args.pkgs = pkgs.extend (
-                    lib.composeExtensions config.flake.overlays.default config.flake.overlays.distros
-                  );
+                  args.pkgs = pkgs.extend config.flake.overlays.default;
                   check = false;
                 };
               }
@@ -99,6 +108,19 @@
               "_module"
             ];
           }
+        else if class == "wrapper" then
+          lib.filter (opt: !(lib.elem opt.name baseWrapperOptionNames)) (
+            lib.optionAttrSetToDocList
+              (wlib.evalModules {
+                modules = [
+                  modules.wrapper.${moduleName}
+                  {
+                    pkgs = pkgs.extend config.flake.overlays.default;
+                    _module.check = false;
+                  }
+                ];
+              }).options
+          )
         else
           [ ];
       renderClassModules =

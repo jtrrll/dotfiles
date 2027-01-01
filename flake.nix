@@ -74,14 +74,16 @@
         inherit (nix-lib.lib.modules) aggregate modulesByClassAndName;
         inherit (nix-lib.lib.strings) snakeToCamel;
 
-        modules = lib.mapAttrs (_: aggregate) (modulesByClassAndName {
-          path = ./modules;
-          transform = class: name: module: {
-            class = snakeToCamel class;
-            name = lib.replaceStrings [ "_" ] [ "-" ] name;
-            inherit module;
-          };
-        });
+        modules =
+          lib.mapAttrs (class: mods: if class == "wrapper" then mods else aggregate mods)
+            (modulesByClassAndName {
+              path = ./modules;
+              transform = class: name: module: {
+                class = snakeToCamel class;
+                name = lib.replaceStrings [ "_" ] [ "-" ] name;
+                inherit module;
+              };
+            });
 
         cfg = modulesByClassAndName {
           path = ./cfg;

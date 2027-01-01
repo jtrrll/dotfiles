@@ -59,7 +59,6 @@
         {
           nixpkgs.overlays = [
             config.flake.overlays.default
-            config.flake.overlays.distros
           ];
         }
       ];

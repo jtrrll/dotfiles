@@ -14,12 +14,6 @@
       default = { };
       description = "OpenCode 2 CLI settings loaded via `OPENCODE_CLI_CONFIG_CONTENT`.";
     };
-
-    keepAwakePackage = lib.mkOption {
-      type = lib.types.package;
-      default = pkgs.keep-awake or (pkgs.callPackage ../../pkgs/keep_awake/package.nix { });
-      description = "Package providing `keep-awake` in OpenCode's runtime PATH.";
-    };
   };
 
   config = {
@@ -41,7 +35,6 @@
 
     runtimePkgs = [
       # keep-sorted start
-      config.keepAwakePackage
       pkgs.curlMinimal
       pkgs.gh
       pkgs.jq

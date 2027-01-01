@@ -41,7 +41,7 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 ### `checks`
 
 <details>
-<summary>Show 58</summary>
+<summary>Show 65</summary>
 
 - `files:.github/CODEOWNERS`
 
@@ -85,9 +85,17 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 
 - `packages:agent-harness/metadata`
 
+- `packages:antigravity-cli/metadata`
+
+- `packages:antigravity-cli/tests/wrapper`
+
 - `packages:bonsai/build`
 
 - `packages:bonsai/metadata`
+
+- `packages:claude-code/metadata`
+
+- `packages:claude-code/tests/wrapper`
 
 - `packages:edit/build`
 
@@ -114,6 +122,12 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 - `packages:git-trim/build`
 
 - `packages:git-trim/metadata`
+
+- `packages:herdr/build`
+
+- `packages:herdr/metadata`
+
+- `packages:herdr/tests/wrapper`
 
 - `packages:keep-awake/build`
 
@@ -193,7 +207,7 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 ### `modules`
 
 <details>
-<summary>Show 1</summary>
+<summary>Show 2</summary>
 
 - `homeManager`
   - `bonsai`
@@ -230,6 +244,20 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
     - `programs.sessions.enable` - Whether to enable development sessions bundling git worktrees and a zellij session. (default: `false`)
     - `programs.sessions.package` - The `session` CLI package to install. (default: `pkgs.session`)
 
+- `wrapper`
+  - `antigravity-cli`
+    - `settings` - Antigravity CLI settings merged beneath `~/.gemini/antigravity-cli/settings.json` and passed via `--settings`. (default: `{ }`)
+  - `herdr-desktop`
+    - `chat.agents` - Coding agent packages keyed by herdr-chat provider ID (`claude`, `agy`, `pi`, `codex`, `omp`, `devin`). (default: `{ }`)
+    - `chat.enable` - Whether to enable the herdr-chat native GUI chat mod. (default: `false`)
+    - `herdrChatPackage` - Herdr Chat mod and host derivation bundled inside the Herdr distro. (default: `<derivation herdr-chat>`)
+    - `herdrCorePackage` - Herdr Core (`hc`) package bundled in runtime PATH and referenced by `herdr-chat`. (default: `pkgs.herdr-core`)
+  - `zellij`
+    - `extraConfig` - Extra KDL lines appended to `config.kdl`. (default: `""`)
+    - `layouts` - Zellij KDL layouts written to `layouts/<name>.kdl`. (default: `{ }`)
+    - `settings` - Zellij settings serialized to KDL v1 in `config.kdl`. (default: `{ }`)
+    - `themes` - Zellij KDL themes written to `themes/<name>.kdl`. (default: `{ }`)
+
 </details>
 
 ### `nixosConfigurations`
@@ -244,24 +272,26 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 ### `overlays`
 
 <details>
-<summary>Show 2</summary>
+<summary>Show 1</summary>
 
 - `default`
-
-- `distros`
 
 </details>
 
 ### `packages`
 
 <details>
-<summary>Show 17</summary>
+<summary>Show 20</summary>
 
 - `activate` - Activates a home or NixOS configuration
 
 - `agent-harness` - AI coding agent built for the terminal
 
+- `antigravity-cli` - Google's Go-based terminal user interface (TUI) agent client
+
 - `bonsai` - A botanical terminal screensaver
+
+- `claude-code` - Agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster
 
 - `edit` - Launches a text editor
 
@@ -274,6 +304,8 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 - `git-open` - Opens the upstream git repository in a browser
 
 - `git-trim` - Deletes all working git branches and updates main branch
+
+- `herdr` - Desktop app for persistent terminals and coding agents
 
 - `keep-awake` - Prevents system sleep while a command runs
 
