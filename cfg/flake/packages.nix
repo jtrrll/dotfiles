@@ -33,10 +33,38 @@ in
     };
 
     flake.overlays.distros = final: prev: {
+      antigravity-cli = wlib.evalPackage [
+        ../../distros/antigravity_cli
+        {
+          pkgs = prev;
+          keepAwakePackage = lib.mkDefault (
+            final.keep-awake or (prev.callPackage ../../pkgs/keep_awake/package.nix { })
+          );
+        }
+      ];
+      claude-code = wlib.evalPackage [
+        ../../distros/claude_code
+        {
+          pkgs = prev;
+          keepAwakePackage = lib.mkDefault (
+            final.keep-awake or (prev.callPackage ../../pkgs/keep_awake/package.nix { })
+          );
+        }
+      ];
       ghostty = wlib.evalPackage [
         ../../distros/ghostty
         {
           pkgs = prev;
+        }
+      ];
+      herdr-desktop = wlib.evalPackage [
+        ../../distros/herdr
+        {
+          pkgs = prev;
+          chat.agents = {
+            agy = lib.mkDefault final.antigravity-cli;
+            claude = lib.mkDefault final.claude-code;
+          };
         }
       ];
       neovim = wlib.evalPackage [
@@ -75,7 +103,10 @@ in
             {
               # keep-sorted start block=yes
               agent-harness = pkgs'.opencode;
+              inherit (pkgs') antigravity-cli;
+              inherit (pkgs') claude-code;
               editor = pkgs'.neovim;
+              herdr = pkgs'.herdr-desktop;
               multiplexer = pkgs'.zellij;
               terminal = pkgs'.ghostty;
               # keep-sorted end

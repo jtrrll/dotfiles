@@ -41,7 +41,7 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 ### `checks`
 
 <details>
-<summary>Show 58</summary>
+<summary>Show 65</summary>
 
 - `files:.github/CODEOWNERS`
 
@@ -85,9 +85,17 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 
 - `packages:agent-harness/metadata`
 
+- `packages:antigravity-cli/metadata`
+
+- `packages:antigravity-cli/tests/wrapper`
+
 - `packages:bonsai/build`
 
 - `packages:bonsai/metadata`
+
+- `packages:claude-code/metadata`
+
+- `packages:claude-code/tests/wrapper`
 
 - `packages:edit/build`
 
@@ -114,6 +122,12 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 - `packages:git-trim/build`
 
 - `packages:git-trim/metadata`
+
+- `packages:herdr/build`
+
+- `packages:herdr/metadata`
+
+- `packages:herdr/tests/wrapper`
 
 - `packages:keep-awake/build`
 
@@ -255,13 +269,17 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 ### `packages`
 
 <details>
-<summary>Show 17</summary>
+<summary>Show 20</summary>
 
 - `activate` - Activates a home or NixOS configuration
 
 - `agent-harness` - AI coding agent built for the terminal
 
+- `antigravity-cli` - Google's Go-based terminal user interface (TUI) agent client
+
 - `bonsai` - A botanical terminal screensaver
+
+- `claude-code` - Agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster
 
 - `edit` - Launches a text editor
 
@@ -274,6 +292,8 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 - `git-open` - Opens the upstream git repository in a browser
 
 - `git-trim` - Deletes all working git branches and updates main branch
+
+- `herdr` - Desktop app for persistent terminals and coding agents
 
 - `keep-awake` - Prevents system sleep while a command runs
 
