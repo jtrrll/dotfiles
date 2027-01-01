@@ -4,7 +4,7 @@
   ...
 }:
 {
-  imports = [ ./module.nix ];
+  imports = [ ../../modules/wrapper/antigravity_cli.nix ];
 
   config = {
     runtimePkgs = [

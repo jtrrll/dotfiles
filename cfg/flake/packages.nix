@@ -15,6 +15,54 @@ in
       overlays = [
         (import inputs.nix-lib { inherit lib; }).overlays.pkgs
         inputs.vicinae.overlays.default
+        (final: prev: {
+          antigravity-cli = wlib.evalPackage [
+            ../../distros/antigravity_cli
+            {
+              pkgs = prev;
+            }
+          ];
+          claude-code = wlib.evalPackage [
+            ../../distros/claude_code
+            {
+              pkgs = prev;
+            }
+          ];
+          ghostty = wlib.evalPackage [
+            ../../distros/ghostty
+            {
+              pkgs = prev;
+            }
+          ];
+          herdr-desktop = wlib.evalPackage [
+            ../../distros/herdr
+            {
+              pkgs = prev;
+              chat.agents = {
+                agy = lib.mkDefault final.antigravity-cli;
+                claude = lib.mkDefault final.claude-code;
+              };
+            }
+          ];
+          neovim = wlib.evalPackage [
+            ../../distros/neovim
+            {
+              pkgs = prev;
+            }
+          ];
+          opencode = wlib.evalPackage [
+            ../../distros/opencode
+            {
+              pkgs = prev;
+            }
+          ];
+          zellij = wlib.evalPackage [
+            ../../distros/zellij
+            {
+              pkgs = prev;
+            }
+          ];
+        })
       ];
       transform = name: pkg: {
         name = lib.replaceStrings [ "_" ] [ "-" ] name;
@@ -32,64 +80,13 @@ in
       };
     };
 
-    flake.overlays.distros = final: prev: {
-      antigravity-cli = wlib.evalPackage [
-        ../../distros/antigravity_cli
-        {
-          pkgs = prev;
-        }
-      ];
-      claude-code = wlib.evalPackage [
-        ../../distros/claude_code
-        {
-          pkgs = prev;
-        }
-      ];
-      ghostty = wlib.evalPackage [
-        ../../distros/ghostty
-        {
-          pkgs = prev;
-        }
-      ];
-      herdr-desktop = wlib.evalPackage [
-        ../../distros/herdr
-        {
-          pkgs = prev;
-          chat.agents = {
-            agy = lib.mkDefault final.antigravity-cli;
-            claude = lib.mkDefault final.claude-code;
-          };
-        }
-      ];
-      neovim = wlib.evalPackage [
-        ../../distros/neovim
-        {
-          pkgs = prev;
-        }
-      ];
-      opencode = wlib.evalPackage [
-        ../../distros/opencode
-        {
-          pkgs = prev;
-        }
-      ];
-      zellij = wlib.evalPackage [
-        ../../distros/zellij
-        {
-          pkgs = prev;
-        }
-      ];
-    };
-
     perSystem =
       { lib, pkgs, ... }:
       {
         config = {
           packages =
             let
-              pkgs' = pkgs.extend (
-                lib.composeExtensions config.flake.overlays.default config.flake.overlays.distros
-              );
+              pkgs' = pkgs.extend config.flake.overlays.default;
             in
             {
               # keep-sorted start block=yes

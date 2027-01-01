@@ -40,9 +40,9 @@ in
               };
             }
           ];
-          pkgs = inputs.home-manager.inputs.nixpkgs.legacyPackages.${SYSTEM}.extend (
-            lib.composeExtensions config.flake.overlays.default config.flake.overlays.distros
-          );
+          pkgs =
+            inputs.home-manager.inputs.nixpkgs.legacyPackages.${SYSTEM}.extend
+              config.flake.overlays.default;
         }
       ) config.flake.homeManagerUsers;
   };
@@ -55,9 +55,7 @@ in
         extraModules = [
           {
             _module.args.pkgs = lib.mkForce (
-              inputs.home-manager.inputs.nixpkgs.legacyPackages.${system}.extend (
-                lib.composeExtensions config.flake.overlays.default config.flake.overlays.distros
-              )
+              inputs.home-manager.inputs.nixpkgs.legacyPackages.${system}.extend config.flake.overlays.default
             );
           }
         ];

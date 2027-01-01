@@ -207,7 +207,7 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 ### `modules`
 
 <details>
-<summary>Show 1</summary>
+<summary>Show 2</summary>
 
 - `homeManager`
   - `bonsai`
@@ -244,6 +244,20 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
     - `programs.sessions.enable` - Whether to enable development sessions bundling git worktrees and a zellij session. (default: `false`)
     - `programs.sessions.package` - The `session` CLI package to install. (default: `pkgs.session`)
 
+- `wrapper`
+  - `antigravity-cli`
+    - `settings` - Antigravity CLI settings merged beneath `~/.gemini/antigravity-cli/settings.json` and passed via `--settings`. (default: `{ }`)
+  - `herdr-desktop`
+    - `chat.agents` - Coding agent packages keyed by herdr-chat provider ID (`claude`, `agy`, `pi`, `codex`, `omp`, `devin`). (default: `{ }`)
+    - `chat.enable` - Whether to enable the herdr-chat native GUI chat mod. (default: `false`)
+    - `herdrChatPackage` - Herdr Chat mod and host derivation bundled inside the Herdr distro. (default: `<derivation herdr-chat>`)
+    - `herdrCorePackage` - Herdr Core (`hc`) package bundled in runtime PATH and referenced by `herdr-chat`. (default: `pkgs.herdr-core`)
+  - `zellij`
+    - `extraConfig` - Extra KDL lines appended to `config.kdl`. (default: `""`)
+    - `layouts` - Zellij KDL layouts written to `layouts/<name>.kdl`. (default: `{ }`)
+    - `settings` - Zellij settings serialized to KDL v1 in `config.kdl`. (default: `{ }`)
+    - `themes` - Zellij KDL themes written to `themes/<name>.kdl`. (default: `{ }`)
+
 </details>
 
 ### `nixosConfigurations`
@@ -258,11 +272,9 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 ### `overlays`
 
 <details>
-<summary>Show 2</summary>
+<summary>Show 1</summary>
 
 - `default`
-
-- `distros`
 
 </details>
 

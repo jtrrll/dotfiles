@@ -38,7 +38,7 @@ let
   '';
 in
 {
-  imports = [ ./module.nix ];
+  imports = [ ../../modules/wrapper/zellij.nix ];
 
   config = {
     drv.meta.sourceProvenance = lib.mkDefault [ lib.sourceTypes.fromSource ];
