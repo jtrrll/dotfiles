@@ -52,8 +52,7 @@ in
 
     xdg.configFile = {
       "herdr-app/mods/chat".source = herdrPkg.chatMod;
-      "herdr-app/mods/new-chat".source =
-        "${herdrPkg.herdr-chat}/share/herdr-chat/herdr-app/mods/new-chat";
+      "herdr-app/mods/new-chat".source = herdrPkg.newChatMod;
     }
     // lib.mapAttrs' (
       provider: tplFile:
