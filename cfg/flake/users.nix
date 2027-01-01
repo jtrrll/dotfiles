@@ -3,11 +3,18 @@
   config,
   inputs,
   lib,
+  rawModules,
   ...
 }:
 let
+  # Stylix targets are Home Manager modules published under their own class, so drop the
+  # class tag that would otherwise stop them from being imported here.
+  stylixModule.imports = lib.mapAttrsToList (_: module: removeAttrs module [ "_class" ]) (
+    removeAttrs rawModules.stylix [ "default" ]
+  );
   sharedModules = [
     config.flake.modules.homeManager.default
+    stylixModule
     (import inputs.nix-lib { inherit lib; }).modules.homeManager.default
     inputs.stylix.homeModules.stylix
     inputs.vicinae.homeManagerModules.default

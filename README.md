@@ -209,7 +209,7 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 ### `modules`
 
 <details>
-<summary>Show 2</summary>
+<summary>Show 3</summary>
 
 - `homeManager`
   - `bonsai`
@@ -245,6 +245,11 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
     - `programs.sessions.directory` - Directory under which sessions and their worktrees live. (default: `"${config.home.homeDirectory}/sessions"`)
     - `programs.sessions.enable` - Whether to enable development sessions bundling git worktrees and a zellij session. (default: `false`)
     - `programs.sessions.package` - The `session` CLI package to install. (default: `pkgs.session`)
+
+- `stylix`
+  - `default`
+  - `herdr-desktop`
+  - `librewolf`
 
 - `wrapper`
   - `antigravity-cli`
