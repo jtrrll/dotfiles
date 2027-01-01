@@ -452,9 +452,16 @@ in
           _herdr_app_home="''${HERDR_APP_HOME:-''${XDG_CONFIG_HOME:-$HOME/.config}/herdr-app}"
           _herdr_stamp_file="$_herdr_app_home/data/herdr-chat/.nix-distro-stamp"
           _herdr_expected_stamp=${lib.escapeShellArg chatStamp}
-          if [ ! -f "$_herdr_stamp_file" ] || [ "$(cat "$_herdr_stamp_file" 2>/dev/null)" != "$_herdr_expected_stamp" ]; then
+          # Herdr can rewrite a shipped layout on start, dropping the commands block
+          # the setup wired in, so a matching stamp alone doesn't mean it's still there.
+          _herdr_chat_ready() {
+            [ -f "$_herdr_stamp_file" ] \
+              && [ "$(cat "$_herdr_stamp_file" 2>/dev/null)" = "$_herdr_expected_stamp" ] \
+              && grep -q '"new-chat-commands"' "$_herdr_app_home/layouts/main.json" 2>/dev/null
+          }
+          if ! _herdr_chat_ready; then
             ${lib.getExe chatSetup} || true
-            if [ ! -f "$_herdr_stamp_file" ] || [ "$(cat "$_herdr_stamp_file" 2>/dev/null)" != "$_herdr_expected_stamp" ]; then
+            if ! _herdr_chat_ready; then
               (
                 _herdr_app_bin=${lib.escapeShellArg (lib.getExe config.package)}
                 _herdr_i=0
