@@ -41,7 +41,7 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 ### `checks`
 
 <details>
-<summary>Show 66</summary>
+<summary>Show 65</summary>
 
 - `files:.github/CODEOWNERS`
 
@@ -126,8 +126,6 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 - `packages:herdr/build`
 
 - `packages:herdr/metadata`
-
-- `packages:herdr/tests/chat`
 
 - `packages:herdr/tests/wrapper`
 
