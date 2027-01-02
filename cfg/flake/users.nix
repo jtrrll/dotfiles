@@ -6,12 +6,8 @@
   ...
 }:
 let
-  # Stylix targets are Home Manager modules, but `modules.stylix.*` carries the "stylix" class,
-  # which Home Manager refuses to import, so import the untagged files.
-  stylixModules = lib.filesystem.listFilesRecursive ../../modules/stylix;
   sharedModules = [
     config.flake.modules.homeManager.default
-    { imports = stylixModules; }
     (import inputs.nix-lib { inherit lib; }).modules.homeManager.default
     inputs.stylix.homeModules.stylix
     inputs.vicinae.homeManagerModules.default

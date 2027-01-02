@@ -1,20 +1,28 @@
 {
   config,
   lib,
+  options,
   pkgs,
   ...
 }:
 let
   cfg = config.stylix.targets.herdr-desktop;
+  # Stylix's own module is what declares `stylix.enable`; without it there is nothing to theme from.
+  hasStylix = options.stylix ? enable;
   appHome = "${config.xdg.configHome}/herdr-app";
   themeName = "stylix";
 in
 {
   options.stylix.targets.herdr-desktop = {
-    enable = config.lib.stylix.mkEnableTarget "Herdr Desktop" true;
+    # Not `config.lib.stylix.mkEnableTarget`: this module is also evaluated without Stylix
+    # (for the README), where that library doesn't exist.
+    enable = lib.mkEnableOption "theming for Herdr Desktop" // {
+      default = config.stylix.autoEnable or false;
+      defaultText = lib.literalExpression "config.stylix.autoEnable";
+    };
   };
 
-  config = lib.mkIf (config.stylix.enable && cfg.enable) (
+  config = lib.mkIf (hasStylix && config.stylix.enable && cfg.enable) (
     let
       inherit (config.lib.stylix) colors;
       inherit (config.stylix) fonts;
