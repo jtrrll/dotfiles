@@ -41,7 +41,7 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 ### `checks`
 
 <details>
-<summary>Show 66</summary>
+<summary>Show 65</summary>
 
 - `files:.github/CODEOWNERS`
 
@@ -126,8 +126,6 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 - `packages:herdr/build`
 
 - `packages:herdr/metadata`
-
-- `packages:herdr/tests/chat`
 
 - `packages:herdr/tests/wrapper`
 
@@ -232,7 +230,18 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
     - `services.codeStorage.frequency` - The interval at which code storage maintenance runs. (default: `"daily"`)
     - `services.serviceStatus.enable` - Whether to enable HTTP server that reports managed background service status. (default: `false`)
     - `services.serviceStatus.port` - Port to listen on. (default: `5679`)
+    - `stylix.targets.herdr-desktop.chromeColors` - Herdr theme colors for the app around the terminals (`canvas`, `chrome`, `surface`, `accent`, ...), (default: `{ }`)
     - `stylix.targets.herdr-desktop.enable` - Whether to enable theming for Herdr Desktop. (default: `config.stylix.autoEnable`)
+    - `stylix.targets.herdr-desktop.terminalColors` - Colors for the terminals themselves, so they can match another terminal emulator. The (default: `null`)
+    - `stylix.targets.herdr-desktop.terminalColors._module.args` - Additional arguments passed to each module in addition to ones (default: `{ }`)
+    - `stylix.targets.herdr-desktop.terminalColors._module.check` - Whether to check whether all option definitions have matching declarations. (default: `true`)
+    - `stylix.targets.herdr-desktop.terminalColors._module.freeformType` - If set, merge all definitions that don't have an associated option (default: `null`)
+    - `stylix.targets.herdr-desktop.terminalColors._module.specialArgs` - Externally provided module arguments that can't be modified from
+    - `stylix.targets.herdr-desktop.terminalColors.ansi` - The 16 ANSI colors. (default: `[ ]`)
+    - `stylix.targets.herdr-desktop.terminalColors.background`
+    - `stylix.targets.herdr-desktop.terminalColors.cursor` - Cursor color. Defaults to the foreground. (default: `null`)
+    - `stylix.targets.herdr-desktop.terminalColors.foreground`
+    - `stylix.targets.herdr-desktop.terminalColors.selection` - Selection background. Defaults to the Stylix palette's. (default: `null`)
   - `edit`
     - `programs.edit.enable` - Whether to enable edit. (default: `false`)
     - `programs.edit.package` - The edit package to use (default: `<derivation edit>`)
@@ -247,7 +256,18 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
     - `programs.sessions.enable` - Whether to enable development sessions bundling git worktrees and a zellij session. (default: `false`)
     - `programs.sessions.package` - The `session` CLI package to install. (default: `pkgs.session`)
   - `stylix-herdr-desktop`
+    - `stylix.targets.herdr-desktop.chromeColors` - Herdr theme colors for the app around the terminals (`canvas`, `chrome`, `surface`, `accent`, ...), (default: `{ }`)
     - `stylix.targets.herdr-desktop.enable` - Whether to enable theming for Herdr Desktop. (default: `config.stylix.autoEnable`)
+    - `stylix.targets.herdr-desktop.terminalColors` - Colors for the terminals themselves, so they can match another terminal emulator. The (default: `null`)
+    - `stylix.targets.herdr-desktop.terminalColors._module.args` - Additional arguments passed to each module in addition to ones (default: `{ }`)
+    - `stylix.targets.herdr-desktop.terminalColors._module.check` - Whether to check whether all option definitions have matching declarations. (default: `true`)
+    - `stylix.targets.herdr-desktop.terminalColors._module.freeformType` - If set, merge all definitions that don't have an associated option (default: `null`)
+    - `stylix.targets.herdr-desktop.terminalColors._module.specialArgs` - Externally provided module arguments that can't be modified from
+    - `stylix.targets.herdr-desktop.terminalColors.ansi` - The 16 ANSI colors. (default: `[ ]`)
+    - `stylix.targets.herdr-desktop.terminalColors.background`
+    - `stylix.targets.herdr-desktop.terminalColors.cursor` - Cursor color. Defaults to the foreground. (default: `null`)
+    - `stylix.targets.herdr-desktop.terminalColors.foreground`
+    - `stylix.targets.herdr-desktop.terminalColors.selection` - Selection background. Defaults to the Stylix palette's. (default: `null`)
 
 - `wrapper`
   - `antigravity-cli`

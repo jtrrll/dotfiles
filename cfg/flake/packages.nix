@@ -15,7 +15,7 @@ in
       overlays = [
         (import inputs.nix-lib { inherit lib; }).overlays.pkgs
         inputs.vicinae.overlays.default
-        (final: prev: {
+        (_final: prev: {
           antigravity-cli = wlib.evalPackage [
             ../../distros/antigravity_cli
             {
@@ -38,10 +38,6 @@ in
             ../../distros/herdr
             {
               pkgs = prev;
-              chat.agents = {
-                agy = lib.mkDefault final.antigravity-cli;
-                claude = lib.mkDefault final.claude-code;
-              };
             }
           ];
           neovim = wlib.evalPackage [
