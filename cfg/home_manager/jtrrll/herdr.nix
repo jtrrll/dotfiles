@@ -51,6 +51,33 @@ let
 in
 {
   config = {
+    # What Herdr derives for its own UI from an all-Catppuccin Mocha theme (read back with theme()), so
+    # the app around the terminals looks the same as it did before the terminals followed Ghostty.
+    stylix.targets.herdr-desktop.chromeColors = {
+      accent = "#89b4fa";
+      accent_foreground = "#1e1e2e";
+      blocked = "#f38ba8";
+      border = "#ffffff18";
+      canvas = "#191927";
+      chrome = "#14141f";
+      dim = "#6d6d77";
+      done = "#89b4fa";
+      foreground = "#eeeeef";
+      hover = "#ffffff0e";
+      idle = "#6d6d77";
+      input = "#ffffff24";
+      muted = "#9b9ba2";
+      popover = "#2c2c3b";
+      raised = "#323241";
+      ring = "#b0b0b5";
+      selected = "#ffffff17";
+      solid = "#eeeeef";
+      solid_foreground = "#161621";
+      surface = "#1e1e2e";
+      unknown = "#6d6d77";
+      working = "#f9e2af";
+    };
+
     stylix.targets.herdr-desktop.terminalColors =
       lib.mkIf (lib.length (lib.attrNames ghosttyPalette) >= 16)
         {

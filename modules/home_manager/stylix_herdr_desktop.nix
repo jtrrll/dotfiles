@@ -68,6 +68,15 @@ in
       defaultText = lib.literalExpression "config.stylix.autoEnable";
     };
 
+    chromeColors = lib.mkOption {
+      type = lib.types.attrsOf lib.types.str;
+      default = { };
+      description = ''
+        Herdr theme colors for the app around the terminals (`canvas`, `chrome`, `surface`, `accent`, ...),
+        overriding the ones taken from the Stylix palette. Only used with `terminalColors`.
+      '';
+    };
+
     terminalColors = lib.mkOption {
       type = lib.types.nullOr (
         lib.types.submodule {
@@ -112,7 +121,7 @@ in
             inherit (terminal) background foreground ansi;
             selection = if terminal.selection != null then terminal.selection else palette.base02;
             cursor = if terminal.cursor != null then terminal.cursor else terminal.foreground;
-            colors = mkChrome palette;
+            colors = mkChrome palette // cfg.chromeColors;
           };
 
       # Herdr owns settings.json (it writes zoom, sounds, ...), so merge only the look into it.

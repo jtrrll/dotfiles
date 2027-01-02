@@ -232,6 +232,7 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
     - `services.codeStorage.frequency` - The interval at which code storage maintenance runs. (default: `"daily"`)
     - `services.serviceStatus.enable` - Whether to enable HTTP server that reports managed background service status. (default: `false`)
     - `services.serviceStatus.port` - Port to listen on. (default: `5679`)
+    - `stylix.targets.herdr-desktop.chromeColors` - Herdr theme colors for the app around the terminals (`canvas`, `chrome`, `surface`, `accent`, ...), (default: `{ }`)
     - `stylix.targets.herdr-desktop.enable` - Whether to enable theming for Herdr Desktop. (default: `config.stylix.autoEnable`)
     - `stylix.targets.herdr-desktop.terminalColors` - Colors for the terminals themselves, so they can match another terminal emulator. The (default: `null`)
     - `stylix.targets.herdr-desktop.terminalColors._module.args` - Additional arguments passed to each module in addition to ones (default: `{ }`)
@@ -257,6 +258,7 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
     - `programs.sessions.enable` - Whether to enable development sessions bundling git worktrees and a zellij session. (default: `false`)
     - `programs.sessions.package` - The `session` CLI package to install. (default: `pkgs.session`)
   - `stylix-herdr-desktop`
+    - `stylix.targets.herdr-desktop.chromeColors` - Herdr theme colors for the app around the terminals (`canvas`, `chrome`, `surface`, `accent`, ...), (default: `{ }`)
     - `stylix.targets.herdr-desktop.enable` - Whether to enable theming for Herdr Desktop. (default: `config.stylix.autoEnable`)
     - `stylix.targets.herdr-desktop.terminalColors` - Colors for the terminals themselves, so they can match another terminal emulator. The (default: `null`)
     - `stylix.targets.herdr-desktop.terminalColors._module.args` - Additional arguments passed to each module in addition to ones (default: `{ }`)
