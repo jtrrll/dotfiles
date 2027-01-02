@@ -10,8 +10,7 @@ let
   # Stylix's own module is what declares `stylix.enable`; without it there is nothing to theme from.
   hasStylix = options.stylix ? enable;
   appHome = "${config.xdg.configHome}/herdr-app";
-  darkName = "stylix";
-  lightName = "stylix-light";
+  themeName = "stylix";
   jq = lib.getExe pkgs.jq;
 
   mkTheme =
@@ -39,8 +38,6 @@ let
         base07
       ];
     };
-
-  withHashtag = lib.mapAttrs (_: color: "#${lib.removePrefix "#" color}");
 in
 {
   options.stylix.targets.herdr-desktop = {
@@ -50,52 +47,25 @@ in
       default = config.stylix.autoEnable or false;
       defaultText = lib.literalExpression "config.stylix.autoEnable";
     };
-
-    lightPalette = lib.mkOption {
-      type = lib.types.nullOr (lib.types.attrsOf lib.types.str);
-      default = null;
-      description = ''
-        base16 palette (`base00` to `base0F`) for a light theme. Stylix only has one scheme, which
-        becomes the dark theme; when this is set, Herdr follows the system appearance between the two.
-      '';
-    };
   };
 
   config = lib.mkIf (hasStylix && config.stylix.enable && cfg.enable) (
     let
       inherit (config.stylix) fonts;
-      hasLight = cfg.lightPalette != null;
-
-      themes = {
-        ${darkName} = mkTheme config.lib.stylix.colors.withHashtag;
-      }
-      // lib.optionalAttrs hasLight {
-        ${lightName} = mkTheme (withHashtag cfg.lightPalette);
-      };
-
-      selected =
-        if hasLight then
-          {
-            light = lightName;
-            dark = darkName;
-          }
-        else
-          darkName;
+      theme = mkTheme config.lib.stylix.colors.withHashtag;
 
       # Herdr owns settings.json (it writes zoom, sounds, ...), so merge only the look into it.
       settings = {
-        theme = selected;
+        theme = themeName;
         font = fonts.monospace.name;
         ui_font = fonts.sansSerif.name;
       }
-      // lib.optionalAttrs (!hasLight && config.stylix.polarity != "either") {
+      // lib.optionalAttrs (config.stylix.polarity != "either") {
         appearance = config.stylix.polarity;
       };
     in
     {
-      xdg.configFile = lib.mapAttrs' (
-        name: theme: lib.nameValuePair "herdr-app/themes/${name}.json" { text = builtins.toJSON theme; }
-      ) themes;
+      xdg.configFile."herdr-app/themes/${themeName}.json".text = builtins.toJSON theme;
 
       home.activation.herdrStylix = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         herdr_merge() {
@@ -115,12 +85,12 @@ in
         [ -f ${lib.escapeShellArg "${appHome}/settings.json"} ] \
           || printf '{}\n' > ${lib.escapeShellArg "${appHome}/settings.json"}
         herdr_merge ${lib.escapeShellArg "${appHome}/settings.json"} \
-          '. + $look ${lib.optionalString hasLight "| del(.appearance)"}' \
+          '. + $look' \
           --argjson look ${lib.escapeShellArg (builtins.toJSON settings)}
 
         # A theme picked in the app is kept per layout and beats settings.json, so set the main layout's.
         herdr_merge ${lib.escapeShellArg "${appHome}/layouts/.state/main.json"} \
-          '.theme = $theme' --argjson theme ${lib.escapeShellArg (builtins.toJSON selected)}
+          '.theme = $theme' --argjson theme ${lib.escapeShellArg (builtins.toJSON themeName)}
       '';
     }
   );
