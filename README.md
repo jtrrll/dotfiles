@@ -249,7 +249,6 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
 - `stylix`
   - `default`
   - `herdr-desktop`
-  - `librewolf`
 
 - `wrapper`
   - `antigravity-cli`
