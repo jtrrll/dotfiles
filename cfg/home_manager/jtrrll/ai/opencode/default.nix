@@ -49,6 +49,10 @@
             in
             "# Rules\n\n" + lib.concatStringsSep "\n" ruleFiles;
           cli.theme.name = "system";
+          settings.plugins = [
+            # Runs the installed `agy acp` as the "Gemini Agent" provider. Sign-in stays in `agy`.
+            "opencode-gemini-agent@1.2.1"
+          ];
         };
       };
     })
