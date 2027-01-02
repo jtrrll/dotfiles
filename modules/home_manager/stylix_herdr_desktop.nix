@@ -38,6 +38,26 @@ let
         base07
       ];
     };
+
+  # Colors for the app around the terminals (sidebars, bars, popovers, buttons), as Herdr theme names.
+  mkChrome =
+    palette: with palette; {
+      canvas = base00;
+      chrome = base01;
+      surface = base01;
+      popover = base01;
+      raised = base02;
+      hover = base02;
+      selected = base02;
+      border = base03;
+      input = base03;
+      muted = base04;
+      dim = base03;
+      accent = base0D;
+      accent_foreground = base00;
+      solid = base0D;
+      solid_foreground = base00;
+    };
 in
 {
   options.stylix.targets.herdr-desktop = {
@@ -47,12 +67,53 @@ in
       default = config.stylix.autoEnable or false;
       defaultText = lib.literalExpression "config.stylix.autoEnable";
     };
+
+    terminalColors = lib.mkOption {
+      type = lib.types.nullOr (
+        lib.types.submodule {
+          options = {
+            background = lib.mkOption { type = lib.types.str; };
+            foreground = lib.mkOption { type = lib.types.str; };
+            selection = lib.mkOption {
+              type = lib.types.nullOr lib.types.str;
+              default = null;
+              description = "Selection background. Defaults to the Stylix palette's.";
+            };
+            cursor = lib.mkOption {
+              type = lib.types.nullOr lib.types.str;
+              default = null;
+              description = "Cursor color. Defaults to the foreground.";
+            };
+            ansi = lib.mkOption {
+              type = lib.types.listOf lib.types.str;
+              description = "The 16 ANSI colors.";
+            };
+          };
+        }
+      );
+      default = null;
+      description = ''
+        Colors for the terminals themselves, so they can match another terminal emulator. The
+        Stylix palette then only themes the app around them. When null, terminals use Stylix's too.
+      '';
+    };
   };
 
   config = lib.mkIf (hasStylix && config.stylix.enable && cfg.enable) (
     let
       inherit (config.stylix) fonts;
-      theme = mkTheme config.lib.stylix.colors.withHashtag;
+      palette = config.lib.stylix.colors.withHashtag;
+      terminal = cfg.terminalColors;
+      theme =
+        if terminal == null then
+          mkTheme palette
+        else
+          {
+            inherit (terminal) background foreground ansi;
+            selection = if terminal.selection != null then terminal.selection else palette.base02;
+            cursor = if terminal.cursor != null then terminal.cursor else terminal.foreground;
+            colors = mkChrome palette;
+          };
 
       # Herdr owns settings.json (it writes zoom, sounds, ...), so merge only the look into it.
       settings = {
