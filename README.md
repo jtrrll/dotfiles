@@ -232,6 +232,7 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
     - `services.codeStorage.frequency` - The interval at which code storage maintenance runs. (default: `"daily"`)
     - `services.serviceStatus.enable` - Whether to enable HTTP server that reports managed background service status. (default: `false`)
     - `services.serviceStatus.port` - Port to listen on. (default: `5679`)
+    - `stylix.targets.herdr-desktop.enable` - Whether to enable theming for Herdr Desktop. (default: `config.stylix.autoEnable`)
   - `edit`
     - `programs.edit.enable` - Whether to enable edit. (default: `false`)
     - `programs.edit.package` - The edit package to use (default: `<derivation edit>`)
@@ -245,6 +246,8 @@ Managed via [Nix](https://nixos.org/) and [Home Manager](https://github.com/nix-
     - `programs.sessions.directory` - Directory under which sessions and their worktrees live. (default: `"${config.home.homeDirectory}/sessions"`)
     - `programs.sessions.enable` - Whether to enable development sessions bundling git worktrees and a zellij session. (default: `false`)
     - `programs.sessions.package` - The `session` CLI package to install. (default: `pkgs.session`)
+  - `stylix-herdr-desktop`
+    - `stylix.targets.herdr-desktop.enable` - Whether to enable theming for Herdr Desktop. (default: `config.stylix.autoEnable`)
 
 - `wrapper`
   - `antigravity-cli`
