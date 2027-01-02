@@ -24,7 +24,9 @@ in
       programs.librewolf = {
         # Current LibreWolf keeps its profile under XDG, while Home Manager defaults to the legacy
         # ~/.librewolf. Point at the profile that already exists instead of creating a new one.
-        configPath = lib.mkIf pkgs.stdenv.hostPlatform.isLinux ".config/librewolf/librewolf";
+        configPath = lib.mkIf pkgs.stdenv.hostPlatform.isLinux (
+          lib.removePrefix "${config.home.homeDirectory}/" "${config.xdg.configHome}/librewolf/librewolf"
+        );
         profiles.default = {
           isDefault = true;
           path = "q2p2poij.default";
