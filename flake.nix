@@ -108,11 +108,7 @@
         ++ lib.attrValues (cfg.flake or { });
 
         config = {
-          _module.args = {
-            inherit cfg;
-            # Unwrapped by flake-parts' class tagging, for importing into another class (see users.nix).
-            rawModules = modules;
-          };
+          _module.args.cfg = cfg;
           flake = {
             inherit modules;
           };
